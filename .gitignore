@@ -1,0 +1,23 @@
+# Python & Virtual Environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Tooling, IDE & OS
+.agents/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Reports (ignore runtime logs/outputs, keep .gitkeep and backup)
+reports/*
+!reports/.gitkeep
+!reports/backup/
+!reports/backup/**

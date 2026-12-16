@@ -1,0 +1,112 @@
+{
+  "dmarc": {
+    "available": true,
+    "error": null,
+    "module": "dns_lookup",
+    "passive": true,
+    "record_type": "TXT",
+    "records": [
+      "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
+    ],
+    "source": "offline sample",
+    "target": "_dmarc.example.com"
+  },
+  "errors": {},
+  "has_active": false,
+  "module": "dns_lookup",
+  "observations": [
+    "Strict SPF policy detected (-all): v=spf1 -all",
+    "Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001",
+    "DMARC policy detected: v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
+  ],
+  "passive": true,
+  "records": {
+    "A": {
+      "available": true,
+      "error": null,
+      "module": "dns_lookup",
+      "passive": true,
+      "record_type": "A",
+      "records": [
+        "192.0.2.10"
+      ],
+      "source": "offline sample",
+      "target": "example.com"
+    },
+    "AAAA": {
+      "available": true,
+      "error": null,
+      "module": "dns_lookup",
+      "passive": true,
+      "record_type": "AAAA",
+      "records": [
+        "2001:db8::10"
+      ],
+      "source": "offline sample",
+      "target": "example.com"
+    },
+    "CNAME": {
+      "available": true,
+      "error": null,
+      "module": "dns_lookup",
+      "passive": true,
+      "record_type": "CNAME",
+      "records": [],
+      "source": "offline sample",
+      "target": "example.com"
+    },
+    "MX": {
+      "available": true,
+      "error": null,
+      "module": "dns_lookup",
+      "passive": true,
+      "record_type": "MX",
+      "records": [
+        "10 mail.example.com."
+      ],
+      "source": "offline sample",
+      "target": "example.com"
+    },
+    "NS": {
+      "available": true,
+      "error": null,
+      "module": "dns_lookup",
+      "passive": true,
+      "record_type": "NS",
+      "records": [
+        "a.iana-servers.net.",
+        "b.iana-servers.net."
+      ],
+      "source": "offline sample",
+      "target": "example.com"
+    },
+    "SOA": {
+      "available": true,
+      "error": null,
+      "module": "dns_lookup",
+      "passive": true,
+      "record_type": "SOA",
+      "records": [
+        "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600"
+      ],
+      "source": "offline sample",
+      "target": "example.com"
+    },
+    "TXT": {
+      "available": true,
+      "error": null,
+      "module": "dns_lookup",
+      "passive": true,
+      "record_type": "TXT",
+      "records": [
+        "v=spf1 -all",
+        "google-site-verification=sample-demo-token-001"
+      ],
+      "source": "offline sample",
+      "target": "example.com"
+    }
+  },
+  "schema_version": 1,
+  "source": "offline sample",
+  "target": "example.com"
+}

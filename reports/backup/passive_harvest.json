@@ -1,0 +1,31 @@
+{
+  "available": true,
+  "data": {
+    "emails": [
+      "admin@example.com",
+      "hostmaster@example.com",
+      "security@example.com"
+    ],
+    "hosts": [
+      "www.example.com",
+      "mail.example.com",
+      "portal.example.com"
+    ],
+    "ips": [
+      "192.0.2.10",
+      "198.51.100.25"
+    ],
+    "urls": [
+      "https://www.example.com/",
+      "https://portal.example.com/login"
+    ]
+  },
+  "error": null,
+  "has_active": false,
+  "module": "harvester",
+  "passive": true,
+  "schema_version": 1,
+  "source": "offline sample",
+  "source_engine": "crtsh",
+  "target": "example.com"
+}

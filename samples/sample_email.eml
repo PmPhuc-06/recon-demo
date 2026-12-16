@@ -1,0 +1,27 @@
+Return-Path: <bounce-alert@relay.example.com>
+Received: from mx-edge.example.com (mx-edge.example.com [192.0.2.25])
+	by internal-mail.example.com (Postfix) with ESMTP id 9A1B2C3D4E
+	for <analyst@example.com>; Tue, 15 Dec 2026 10:15:02 +0000 (UTC)
+Received: from relay2.example.com (relay2.example.com [198.51.100.40])
+	by mx-edge.example.com (Postfix) with ESMTPS id 7F8E9D0C1B
+	for <analyst@example.com>; Tue, 15 Dec 2026 10:15:00 +0000 (UTC)
+Received: from mail-gw.example.com (mail-gw.example.com [203.0.113.12])
+	by relay2.example.com (Postfix) with ESMTP id 5C6D7E8F9A
+	for <analyst@example.com>; Tue, 15 Dec 2026 10:14:58 +0000 (UTC)
+Received: from [203.0.113.12] (helo=workstation-01.example.com)
+	by mail-gw.example.com with ESMTP id 1A2B3C4D5E
+	for <analyst@example.com>; Tue, 15 Dec 2026 10:14:55 +0000 (UTC)
+Authentication-Results: mx-edge.example.com;
+	spf=fail (mx-edge.example.com: domain of relay.example.com does not designate 203.0.113.12 as permitted sender) smtp.mailfrom=bounce-alert@relay.example.com;
+	dkim=none;
+	dmarc=fail (p=REJECT) header.from=example.com
+From: "Example Security" <security@example.com>
+Reply-To: "Helpdesk Alias" <helpdesk@example.com>
+To: "Security Analyst" <analyst@example.com>
+Subject: [Sample] Password Reset Verification Log
+Date: Tue, 15 Dec 2026 10:14:54 +0000
+Message-ID: <20261215101454.12345@example.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Synthetic CEHv13 Module 02 sample message for offline header inspection only.

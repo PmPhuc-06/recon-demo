@@ -1,0 +1,29 @@
+{
+  "example.com": {
+    "A": ["192.0.2.10"],
+    "AAAA": ["2001:db8::10"],
+    "MX": ["10 mail.example.com."],
+    "NS": ["a.iana-servers.net.", "b.iana-servers.net."],
+    "TXT": [
+      "v=spf1 -all",
+      "google-site-verification=sample-demo-token-001"
+    ],
+    "SOA": ["ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600"],
+    "CNAME": []
+  },
+  "_dmarc.example.com": {
+    "TXT": ["v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"]
+  },
+  "lab.local": {
+    "A": ["192.168.56.10"],
+    "AAAA": [],
+    "MX": ["10 mail.lab.local."],
+    "NS": ["ns1.lab.local."],
+    "TXT": ["v=spf1 ip4:192.168.56.0/24 -all"],
+    "SOA": ["ns1.lab.local. admin.lab.local. 2026121501 3600 900 604800 300"],
+    "CNAME": []
+  },
+  "_dmarc.lab.local": {
+    "TXT": ["v=DMARC1; p=quarantine; rua=mailto:dmarc@lab.local"]
+  }
+}

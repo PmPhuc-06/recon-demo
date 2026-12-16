@@ -1,0 +1,24 @@
+{
+  "available": true,
+  "ceh_ref": "M02-Ch07-Traceroute",
+  "error": null,
+  "has_active": false,
+  "hops": [
+    {
+      "address": "127.0.0.1",
+      "hop": 1,
+      "rtt_ms": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ],
+  "module": "traceroute",
+  "passive": false,
+  "raw": "\nTracing route to 127.0.0.1 over a maximum of 30 hops\n\n  1    <1 ms    <1 ms    <1 ms  127.0.0.1 \n\nTrace complete.\n",
+  "schema_version": 1,
+  "target": "127.0.0.1",
+  "tool": "tracert",
+  "verified_ip": "127.0.0.1"
+}

@@ -1,0 +1,585 @@
+{
+  "ai_analysis": {
+    "ai_prompt_template": "Role: Defensive Security Analyst (CEHv13 Module 02 Footprinting Review)\nTarget: example.com\nObserved Metrics: NS=2, MX=1, Emails=3, Hosts=3, Expiry=2025-08-13T04:00:00Z\nKey Passive Observations:\n- [INFO] (M02-Ch07-DNS) Third-party SaaS verification tokens exposed in DNS TXT: Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001\n- [LOW] (M02-Ch07-WHOIS) WHOIS exposes organization or contact email metadata: org=Internet Assigned Numbers Authority, emails=2\n- [MEDIUM] (M02-Ch11-Automation) Public email addresses harvested from OSINT sources: 3 email(s): admin@example.com, hostmaster@example.com, security@example.com\n- [INFO] (M02-Ch11-Automation) Public hostnames/subdomains enumerated via OSINT: 3 host(s): www.example.com, mail.example.com, portal.example.com\nTask: Summarize exposure priorities and recommend defensive hardening controls.",
+    "ceh_ref": "M02-Ch11-AI",
+    "countermeasures": [
+      {
+        "action": "Remove stale TXT verification tokens after domain ownership checks complete.",
+        "ceh_ref": "M02-Ch07-DNS"
+      },
+      {
+        "action": "Enable registrar WHOIS privacy/redaction and use role-based alias emails.",
+        "ceh_ref": "M02-Ch07-WHOIS"
+      },
+      {
+        "action": "Conduct phishing awareness training and enforce MFA/FIDO2 for exposed accounts.",
+        "ceh_ref": "M02-Ch11-Automation"
+      },
+      {
+        "action": "Audit external attack surface inventory and decommission unused subdomains.",
+        "ceh_ref": "M02-Ch11-Automation"
+      }
+    ],
+    "executive_summary": "Passive reconnaissance for example.com evaluated 11 finding(s) across 7 module(s). Observed 2 NS record(s), 1 MX record(s), 3 exposed email(s), and 3 enumerated host(s); identified 4 risk item(s) and 4 CEHv13 Module 02 countermeasure(s).",
+    "mode": "rule-based",
+    "risk_items": [
+      {
+        "ceh_ref": "M02-Ch07-DNS",
+        "evidence": "Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001",
+        "severity": "info",
+        "title": "Third-party SaaS verification tokens exposed in DNS TXT"
+      },
+      {
+        "ceh_ref": "M02-Ch07-WHOIS",
+        "evidence": "org=Internet Assigned Numbers Authority, emails=2",
+        "severity": "low",
+        "title": "WHOIS exposes organization or contact email metadata"
+      },
+      {
+        "ceh_ref": "M02-Ch11-Automation",
+        "evidence": "3 email(s): admin@example.com, hostmaster@example.com, security@example.com",
+        "severity": "medium",
+        "title": "Public email addresses harvested from OSINT sources"
+      },
+      {
+        "ceh_ref": "M02-Ch11-Automation",
+        "evidence": "3 host(s): www.example.com, mail.example.com, portal.example.com",
+        "severity": "info",
+        "title": "Public hostnames/subdomains enumerated via OSINT"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "category": "network",
+      "ceh_ref": "M02-Ch07-DNS",
+      "data": {
+        "dmarc": {
+          "available": true,
+          "error": null,
+          "module": "dns_lookup",
+          "passive": true,
+          "record_type": "TXT",
+          "records": [
+            "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
+          ],
+          "source": "offline sample",
+          "target": "_dmarc.example.com"
+        },
+        "errors": {},
+        "module": "dns_lookup",
+        "observations": [
+          "Strict SPF policy detected (-all): v=spf1 -all",
+          "Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001",
+          "DMARC policy detected: v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
+        ],
+        "passive": true,
+        "records": {
+          "A": {
+            "available": true,
+            "error": null,
+            "module": "dns_lookup",
+            "passive": true,
+            "record_type": "A",
+            "records": [
+              "192.0.2.10"
+            ],
+            "source": "offline sample",
+            "target": "example.com"
+          },
+          "AAAA": {
+            "available": true,
+            "error": null,
+            "module": "dns_lookup",
+            "passive": true,
+            "record_type": "AAAA",
+            "records": [
+              "2001:db8::10"
+            ],
+            "source": "offline sample",
+            "target": "example.com"
+          },
+          "CNAME": {
+            "available": true,
+            "error": null,
+            "module": "dns_lookup",
+            "passive": true,
+            "record_type": "CNAME",
+            "records": [],
+            "source": "offline sample",
+            "target": "example.com"
+          },
+          "MX": {
+            "available": true,
+            "error": null,
+            "module": "dns_lookup",
+            "passive": true,
+            "record_type": "MX",
+            "records": [
+              "10 mail.example.com."
+            ],
+            "source": "offline sample",
+            "target": "example.com"
+          },
+          "NS": {
+            "available": true,
+            "error": null,
+            "module": "dns_lookup",
+            "passive": true,
+            "record_type": "NS",
+            "records": [
+              "a.iana-servers.net.",
+              "b.iana-servers.net."
+            ],
+            "source": "offline sample",
+            "target": "example.com"
+          },
+          "SOA": {
+            "available": true,
+            "error": null,
+            "module": "dns_lookup",
+            "passive": true,
+            "record_type": "SOA",
+            "records": [
+              "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600"
+            ],
+            "source": "offline sample",
+            "target": "example.com"
+          },
+          "TXT": {
+            "available": true,
+            "error": null,
+            "module": "dns_lookup",
+            "passive": true,
+            "record_type": "TXT",
+            "records": [
+              "v=spf1 -all",
+              "google-site-verification=sample-demo-token-001"
+            ],
+            "source": "offline sample",
+            "target": "example.com"
+          }
+        },
+        "source": "offline sample",
+        "target": "example.com"
+      },
+      "error": null,
+      "evidence_path": "reports\\evidence\\dns_lookup_example.com_20261216T175915Z.txt",
+      "module": "dns_lookup",
+      "passive": true,
+      "source": "offline sample",
+      "target": "example.com",
+      "timestamp": "2026-12-16T17:59:15+00:00"
+    },
+    {
+      "category": "organization",
+      "ceh_ref": "M02-Ch07-WHOIS",
+      "data": {
+        "available": true,
+        "data": {
+          "creation_date": "1995-08-14T04:00:00Z",
+          "dnssec": "signedDelegation",
+          "domain_name": "example.com",
+          "emails": [
+            "abuse@iana.org",
+            "hostmaster@example.com"
+          ],
+          "expiry_date": "2025-08-13T04:00:00Z",
+          "name_servers": [
+            "a.iana-servers.net",
+            "b.iana-servers.net"
+          ],
+          "raw": "   Domain Name: EXAMPLE.COM\n   Registry Domain ID: 2336799_DOMAIN_COM-VRSN\n   Registrar WHOIS Server: whois.iana.org\n   Registrar URL: http://www.iana.org\n   Updated Date: 2024-08-14T07:01:44Z\n   Creation Date: 1995-08-14T04:00:00Z\n   Registry Expiry Date: 2025-08-13T04:00:00Z\n   Registrar: Reserved-Internet Assigned Numbers Authority\n   Registrar IANA ID: 376\n   Registrar Abuse Contact Email: abuse@iana.org\n   Registrar Abuse Contact Phone: +1.3108239358\n   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\n   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\n   Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\n   Registrant Organization: Internet Assigned Numbers Authority\n   Registrant Country: US\n   Registrant Email: hostmaster@example.com\n   Name Server: A.IANA-SERVERS.NET\n   Name Server: B.IANA-SERVERS.NET\n   DNSSEC: signedDelegation\n   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/\n>>> Last update of whois database: 2026-12-15T00:00:00Z <<<\n",
+          "registrant_country": "US",
+          "registrant_org": "Internet Assigned Numbers Authority",
+          "registrar": "Reserved-Internet Assigned Numbers Authority",
+          "status": [
+            "clientDeleteProhibited",
+            "clientTransferProhibited",
+            "clientUpdateProhibited"
+          ],
+          "updated_date": "2024-08-14T07:01:44Z"
+        },
+        "error": null,
+        "module": "whois_lookup",
+        "passive": true,
+        "source": "offline sample",
+        "target": "example.com"
+      },
+      "error": null,
+      "evidence_path": "reports\\evidence\\whois_lookup_example.com_20261216T175915Z.txt",
+      "module": "whois_lookup",
+      "passive": true,
+      "source": "offline sample",
+      "target": "example.com",
+      "timestamp": "2026-12-16T17:59:15+00:00"
+    },
+    {
+      "category": "organization",
+      "ceh_ref": "M02-Ch11-Automation",
+      "data": {
+        "available": true,
+        "data": {
+          "emails": [
+            "admin@example.com",
+            "hostmaster@example.com",
+            "security@example.com"
+          ],
+          "hosts": [
+            "www.example.com",
+            "mail.example.com",
+            "portal.example.com"
+          ],
+          "ips": [
+            "192.0.2.10",
+            "198.51.100.25"
+          ],
+          "urls": [
+            "https://www.example.com/",
+            "https://portal.example.com/login"
+          ]
+        },
+        "error": null,
+        "module": "harvester",
+        "passive": true,
+        "source": "offline sample",
+        "source_engine": "crtsh",
+        "target": "example.com"
+      },
+      "error": null,
+      "evidence_path": "reports\\evidence\\harvester_example.com_20261216T175915Z.txt",
+      "module": "harvester",
+      "passive": true,
+      "source": "offline sample",
+      "target": "example.com",
+      "timestamp": "2026-12-16T17:59:15+00:00"
+    },
+    {
+      "category": "network",
+      "ceh_ref": "M02-Ch07-DNS",
+      "data": {
+        "addresses": [],
+        "aliases": [],
+        "available": true,
+        "error": "[Errno 11004] host not found",
+        "hostname": null,
+        "module": "reverse_dns",
+        "passive": true,
+        "source": "socket.gethostbyaddr",
+        "target": "192.0.2.10"
+      },
+      "error": "[Errno 11004] host not found",
+      "evidence_path": "reports\\evidence\\reverse_dns_192.0.2.10_20261216T175920Z.txt",
+      "module": "reverse_dns",
+      "passive": true,
+      "source": "socket.gethostbyaddr",
+      "target": "192.0.2.10",
+      "timestamp": "2026-12-16T17:59:20+00:00"
+    },
+    {
+      "category": "network",
+      "ceh_ref": "M02-Ch07-DNS",
+      "data": {
+        "addresses": [],
+        "aliases": [],
+        "available": true,
+        "error": "[Errno 11004] host not found",
+        "hostname": null,
+        "module": "reverse_dns",
+        "passive": true,
+        "source": "socket.gethostbyaddr",
+        "target": "2001:db8::10"
+      },
+      "error": "[Errno 11004] host not found",
+      "evidence_path": "reports\\evidence\\reverse_dns_2001_db8_10_20261216T175920Z.txt",
+      "module": "reverse_dns",
+      "passive": true,
+      "source": "socket.gethostbyaddr",
+      "target": "2001:db8::10",
+      "timestamp": "2026-12-16T17:59:20+00:00"
+    },
+    {
+      "category": "network",
+      "ceh_ref": "M02-Ch07-DNS",
+      "data": {
+        "addresses": [],
+        "aliases": [],
+        "available": true,
+        "error": "[Errno 11004] host not found",
+        "hostname": null,
+        "module": "reverse_dns",
+        "passive": true,
+        "source": "socket.gethostbyaddr",
+        "target": "198.51.100.25"
+      },
+      "error": "[Errno 11004] host not found",
+      "evidence_path": "reports\\evidence\\reverse_dns_198.51.100.25_20261216T175924Z.txt",
+      "module": "reverse_dns",
+      "passive": true,
+      "source": "socket.gethostbyaddr",
+      "target": "198.51.100.25",
+      "timestamp": "2026-12-16T17:59:24+00:00"
+    },
+    {
+      "category": "network",
+      "ceh_ref": "M02-Ch07-GeoIP",
+      "data": {
+        "available": true,
+        "data": {
+          "asn": "AS64496",
+          "city": "Los Angeles",
+          "country": "United States",
+          "country_code": "US",
+          "ip": "192.0.2.10",
+          "latitude": 34.0522,
+          "longitude": -118.2437,
+          "note": "RFC 5737 TEST-NET-1 synthetic sample",
+          "org": "TEST-NET-1 Documentation Prefix",
+          "region": "California",
+          "timezone": "America/Los_Angeles"
+        },
+        "error": null,
+        "module": "ip_geolocation",
+        "passive": true,
+        "source": "offline sample",
+        "target": "192.0.2.10"
+      },
+      "error": null,
+      "evidence_path": "reports\\evidence\\ip_geolocation_192.0.2.10_20261216T175924Z.txt",
+      "module": "ip_geolocation",
+      "passive": true,
+      "source": "offline sample",
+      "target": "192.0.2.10",
+      "timestamp": "2026-12-16T17:59:24+00:00"
+    },
+    {
+      "category": "network",
+      "ceh_ref": "M02-Ch07-GeoIP",
+      "data": {
+        "available": true,
+        "data": null,
+        "error": "IP 2001:db8::10 not found in offline sample.",
+        "module": "ip_geolocation",
+        "passive": true,
+        "source": "offline sample",
+        "target": "2001:db8::10"
+      },
+      "error": "IP 2001:db8::10 not found in offline sample.",
+      "evidence_path": "reports\\evidence\\ip_geolocation_2001_db8_10_20261216T175924Z.txt",
+      "module": "ip_geolocation",
+      "passive": true,
+      "source": "offline sample",
+      "target": "2001:db8::10",
+      "timestamp": "2026-12-16T17:59:24+00:00"
+    },
+    {
+      "category": "network",
+      "ceh_ref": "M02-Ch07-GeoIP",
+      "data": {
+        "available": true,
+        "data": {
+          "asn": "AS64497",
+          "city": "Singapore",
+          "country": "Singapore",
+          "country_code": "SG",
+          "ip": "198.51.100.25",
+          "latitude": 1.3521,
+          "longitude": 103.8198,
+          "note": "RFC 5737 TEST-NET-2 synthetic sample",
+          "org": "TEST-NET-2 Documentation Prefix",
+          "region": "Central Singapore",
+          "timezone": "Asia/Singapore"
+        },
+        "error": null,
+        "module": "ip_geolocation",
+        "passive": true,
+        "source": "offline sample",
+        "target": "198.51.100.25"
+      },
+      "error": null,
+      "evidence_path": "reports\\evidence\\ip_geolocation_198.51.100.25_20261216T175924Z.txt",
+      "module": "ip_geolocation",
+      "passive": true,
+      "source": "offline sample",
+      "target": "198.51.100.25",
+      "timestamp": "2026-12-16T17:59:24+00:00"
+    },
+    {
+      "category": "organization",
+      "ceh_ref": "M02-Ch04-Archive",
+      "data": {
+        "available": true,
+        "cdx_api_url": "https://web.archive.org/cdx/search/cdx?url=example.com/*&output=json&collapse=urlkey&limit=50",
+        "error": null,
+        "module": "archive_org",
+        "passive": true,
+        "source": "url_builder",
+        "target": "example.com",
+        "urls": [
+          "https://web.archive.org/web/*/example.com",
+          "https://web.archive.org/cdx/search/cdx?url=example.com/*&output=json&collapse=urlkey&limit=50"
+        ],
+        "wayback_url": "https://web.archive.org/web/*/example.com"
+      },
+      "error": null,
+      "evidence_path": "reports\\evidence\\archive_org_example.com_20261216T175924Z.txt",
+      "module": "archive_org",
+      "passive": true,
+      "source": "url_builder",
+      "target": "example.com",
+      "timestamp": "2026-12-16T17:59:24+00:00"
+    },
+    {
+      "category": "organization",
+      "ceh_ref": "M02-Ch03-GoogleHacking",
+      "data": {
+        "available": true,
+        "module": "dork",
+        "passive": true,
+        "queries": [
+          {
+            "available": true,
+            "error": null,
+            "module": "dork",
+            "operators": [
+              {
+                "note": null,
+                "operator": "site",
+                "status": "active",
+                "value": "example.com"
+              },
+              {
+                "note": null,
+                "operator": "filetype",
+                "status": "active",
+                "value": "pdf"
+              }
+            ],
+            "passive": true,
+            "query": "site:example.com filetype:pdf",
+            "source": "dork_builder",
+            "status": "active"
+          },
+          {
+            "available": true,
+            "error": null,
+            "module": "dork",
+            "operators": [
+              {
+                "note": null,
+                "operator": "site",
+                "status": "active",
+                "value": "example.com"
+              },
+              {
+                "note": null,
+                "operator": "inurl",
+                "status": "active",
+                "value": "admin"
+              }
+            ],
+            "passive": true,
+            "query": "site:example.com inurl:admin",
+            "source": "dork_builder",
+            "status": "active"
+          }
+        ],
+        "source": "dork_builder",
+        "target": "example.com"
+      },
+      "error": null,
+      "evidence_path": "reports\\evidence\\dork_example.com_20261216T175924Z.txt",
+      "module": "dork",
+      "passive": true,
+      "source": "dork_builder",
+      "target": "example.com",
+      "timestamp": "2026-12-16T17:59:24+00:00"
+    }
+  ],
+  "finished_at": "2026-12-16T17:59:24+00:00",
+  "generated_at": "2026-12-16T17:59:24+00:00",
+  "has_active": false,
+  "modules": [
+    {
+      "label": "OFFLINE-SAMPLE",
+      "module": "dns_lookup"
+    },
+    {
+      "label": "OFFLINE-SAMPLE",
+      "module": "whois_lookup"
+    },
+    {
+      "label": "OFFLINE-SAMPLE",
+      "module": "harvester"
+    },
+    {
+      "label": "PASSIVE",
+      "module": "reverse_dns"
+    },
+    {
+      "label": "PASSIVE",
+      "module": "reverse_dns"
+    },
+    {
+      "label": "PASSIVE",
+      "module": "reverse_dns"
+    },
+    {
+      "label": "OFFLINE-SAMPLE",
+      "module": "ip_geolocation"
+    },
+    {
+      "label": "OFFLINE-SAMPLE",
+      "module": "ip_geolocation"
+    },
+    {
+      "label": "OFFLINE-SAMPLE",
+      "module": "ip_geolocation"
+    },
+    {
+      "label": "PASSIVE",
+      "module": "archive_org"
+    },
+    {
+      "label": "PASSIVE",
+      "module": "dork"
+    }
+  ],
+  "risk_notes": [
+    "[DNS] Strict SPF policy detected (-all): v=spf1 -all",
+    "[DNS] Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001",
+    "[DNS] DMARC policy detected: v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com",
+    "[INFO] Third-party SaaS verification tokens exposed in DNS TXT: Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001",
+    "[LOW] WHOIS exposes organization or contact email metadata: org=Internet Assigned Numbers Authority, emails=2",
+    "[MEDIUM] Public email addresses harvested from OSINT sources: 3 email(s): admin@example.com, hostmaster@example.com, security@example.com",
+    "[INFO] Public hostnames/subdomains enumerated via OSINT: 3 host(s): www.example.com, mail.example.com, portal.example.com"
+  ],
+  "schema_version": 1,
+  "scope": "passive",
+  "started_at": "2026-12-16T17:59:15+00:00",
+  "summary": {
+    "categories": {
+      "network": 7,
+      "organization": 4,
+      "system": 0
+    },
+    "emails_count": 3,
+    "error_sources": [
+      "reverse_dns(192.0.2.10)",
+      "reverse_dns(2001:db8::10)",
+      "reverse_dns(198.51.100.25)",
+      "ip_geolocation(2001:db8::10)"
+    ],
+    "findings_with_errors": 4,
+    "hosts_count": 3,
+    "ips_collected": [
+      "192.0.2.10",
+      "2001:db8::10",
+      "198.51.100.25"
+    ],
+    "ips_count": 3,
+    "offline": true,
+    "total_findings": 11
+  },
+  "target": "example.com"
+}

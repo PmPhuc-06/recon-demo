@@ -1,0 +1,19 @@
+passive:
+  allowed_domains:
+    - example.com
+    - lab.local
+
+active:
+  allowed_domains:
+    - lab.local
+  allowed_cidrs:
+    - 127.0.0.0/8
+    - 192.168.56.0/24
+  max_ports: 20
+
+rate_limit:
+  requests_per_minute: 10
+
+report:
+  default_format: md
+  output_dir: reports/

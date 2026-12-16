@@ -1,0 +1,39 @@
+{
+  "available": true,
+  "ceh_ref": "M02-Ch07-PortScan",
+  "error": null,
+  "has_active": false,
+  "module": "port_scan",
+  "passive": false,
+  "ports_scanned": [
+    22,
+    80,
+    443,
+    8080
+  ],
+  "results": [
+    {
+      "port": 22,
+      "service": "ssh",
+      "state": "filtered"
+    },
+    {
+      "port": 80,
+      "service": "http",
+      "state": "filtered"
+    },
+    {
+      "port": 443,
+      "service": "https",
+      "state": "filtered"
+    },
+    {
+      "port": 8080,
+      "service": "unknown",
+      "state": "open"
+    }
+  ],
+  "schema_version": 1,
+  "target": "127.0.0.1",
+  "verified_ip": "127.0.0.1"
+}

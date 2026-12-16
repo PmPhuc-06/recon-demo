@@ -1,0 +1,79 @@
+"""Tests for JSON, Markdown, and offline HTML report rendering."""
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+
+from recon_demo.models import Finding, ReconReport
+from recon_demo.reporting import html_report, json_report, markdown_report
+
+
+def _sample_report(*, passive: bool = True, inject_xss: bool = False) -> ReconReport:
+    payload = "<script>alert(1)</script>" if inject_xss else "clean"
+    backticks = "code ``` nested ```` block"
+    finding = Finding(
+        module="port_scan" if not passive else "dns_lookup",
+        category="network",
+        target="127.0.0.1" if not passive else "example.com",
+        source="offline sample" if passive else "tcp_connect",
+        passive=passive,
+        data={"note": payload, "snippet": backticks},
+        timestamp="2026-12-15T10:00:00+00:00",
+        ceh_ref="M02-Ch07-DNS",
+        error=payload if inject_xss else None,
+    )
+    return ReconReport(
+        target=payload if inject_xss else "example.com",
+        scope="active" if not passive else "passive",
+        findings=[finding],
+        started_at="2026-12-15T10:00:00+00:00",
+        finished_at="2026-12-15T10:00:05+00:00",
+        summary={"total_findings": 1, "note": payload},
+        risk_notes=[payload],
+        ai_analysis={
+            "mode": "rule-based",
+            "executive_summary": payload,
+            "risk_items": [],
+            "countermeasures": [],
+        },
+    )
+
+
+def test_json_schema_version_and_roundtrip(tmp_path: Path) -> None:
+    report = _sample_report()
+    out_file = tmp_path / "rep.json"
+    json_report.write(report, out_file)
+
+    raw = json.loads(out_file.read_text(encoding="utf-8"))
+    assert raw["schema_version"] == 1
+    assert raw["generated_at"] == report.finished_at
+
+    loaded = json_report.load_report(out_file)
+    assert loaded.finished_at == report.finished_at
+    assert loaded.generated_at == report.finished_at
+    assert loaded.target == report.target
+
+
+def test_html_escapes_script_and_renders_lab_banner() -> None:
+    report = _sample_report(passive=False, inject_xss=True)
+    rendered = html_report.render(report)
+    assert "<script>" not in rendered.lower()
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in rendered
+    assert "AUTHORIZED LAB ONLY" in rendered
+
+
+def test_markdown_dynamic_backtick_fence_and_stable_generated_at() -> None:
+    report = _sample_report(passive=False, inject_xss=True)
+    md1 = markdown_report.render(report)
+    html1 = html_report.render(report)
+    time.sleep(0.05)
+    md2 = markdown_report.render(report)
+    html2 = html_report.render(report)
+
+    assert md1 == md2
+    assert html1 == html2
+    assert "`````json" in md1
+    assert "AUTHORIZED LAB ONLY" in md1
+    assert report.finished_at is not None and report.finished_at in md1

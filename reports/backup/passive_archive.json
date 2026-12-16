@@ -1,0 +1,16 @@
+{
+  "available": true,
+  "cdx_api_url": "https://web.archive.org/cdx/search/cdx?url=example.com/*&output=json&collapse=urlkey&limit=50",
+  "error": null,
+  "has_active": false,
+  "module": "archive_org",
+  "passive": true,
+  "schema_version": 1,
+  "source": "url_builder",
+  "target": "example.com",
+  "urls": [
+    "https://web.archive.org/web/*/example.com",
+    "https://web.archive.org/cdx/search/cdx?url=example.com/*&output=json&collapse=urlkey&limit=50"
+  ],
+  "wayback_url": "https://web.archive.org/web/*/example.com"
+}
