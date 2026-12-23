@@ -27,6 +27,20 @@ def test_harvester_rejects_unlisted_source_and_excess_limit() -> None:
         harvester.harvest("example.com", source="crtsh", limit=201, offline=True)
 
 
+def test_validate_source_and_limit_helpers() -> None:
+    assert harvester.validate_source(" CRTSh ") == "crtsh"
+    assert harvester.validate_limit(10) == 10
+
+    with pytest.raises(ValueError):
+        harvester.validate_source("shodan")
+    with pytest.raises(ValueError):
+        harvester.validate_source("  ")
+
+    for bad_limit in (0, -1, 201, True, "10"):
+        with pytest.raises(ValueError):
+            harvester.validate_limit(bad_limit)  # type: ignore[arg-type]
+
+
 def test_harvester_missing_binary_returns_hint(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr("recon_demo.passive.harvester.shutil.which", lambda _name: None)
     res = harvester.harvest("example.com", source="crtsh", offline=False)

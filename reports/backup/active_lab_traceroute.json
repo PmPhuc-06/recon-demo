@@ -1,8 +1,9 @@
 {
+  "authorization_banner": "AUTHORIZED LAB ONLY",
   "available": true,
   "ceh_ref": "M02-Ch07-Traceroute",
   "error": null,
-  "has_active": false,
+  "has_active": true,
   "hops": [
     {
       "address": "127.0.0.1",

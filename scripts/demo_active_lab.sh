@@ -28,7 +28,12 @@ else
 fi
 
 SERVER_PID=""
+DNS_PID=""
 cleanup() {
+  if [[ -n "$DNS_PID" ]] && kill -0 "$DNS_PID" >/dev/null 2>&1; then
+    kill "$DNS_PID" >/dev/null 2>&1 || true
+    wait "$DNS_PID" >/dev/null 2>&1 || true
+  fi
   if [[ -n "$SERVER_PID" ]] && kill -0 "$SERVER_PID" >/dev/null 2>&1; then
     kill "$SERVER_PID" >/dev/null 2>&1 || true
     wait "$SERVER_PID" >/dev/null 2>&1 || true
@@ -38,10 +43,13 @@ trap cleanup EXIT
 
 "$PY" -m http.server 8080 --bind 127.0.0.1 >/dev/null 2>&1 &
 SERVER_PID="$!"
+"$PY" scripts/lab_dns_server.py >/dev/null 2>&1 &
+DNS_PID="$!"
 sleep 1
 
 "$PY" -m recon_demo active portscan --target 127.0.0.1 --ports 22,80,443,8080 --authorized --format html --out reports/demo_active_portscan.html
 "$PY" -m recon_demo active traceroute --target 127.0.0.1 --authorized --format html --out reports/demo_active_traceroute.html
+"$PY" -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format html --out reports/demo_active_dns.html
 
 if [[ "$NO_PAUSE" -eq 0 ]]; then
   read -r -p "Press Enter to exit..."

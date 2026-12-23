@@ -10,6 +10,7 @@ foreach ($arg in $args) {
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Push-Location $RepoRoot
 $ServerProc = $null
+$DnsProc = $null
 $PrevAuthToken = $env:RECON_AUTH_TOKEN
 $TempTokenSet = $false
 
@@ -65,6 +66,13 @@ try {
     & $Py -m recon_demo active traceroute --target 127.0.0.1 --authorized --format html --out reports/backup/active_lab_traceroute.html
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
+    $DnsProc = Start-Process -FilePath $Py -ArgumentList @("scripts/lab_dns_server.py") -PassThru -WindowStyle Hidden
+    Start-Sleep -Milliseconds 700
+    & $Py -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format json --out reports/backup/active_lab_dns.json
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+    & $Py -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format html --out reports/backup/active_lab_dns.html
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
     # 4. Email header and awareness plan
     & $Py -m recon_demo email-header --file samples/sample_email.eml --format json --out reports/backup/email_header.json
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
@@ -79,6 +87,9 @@ try {
     }
 }
 finally {
+    if ($null -ne $DnsProc -and -not $DnsProc.HasExited) {
+        Stop-Process -Id $DnsProc.Id -Force -ErrorAction SilentlyContinue
+    }
     if ($null -ne $ServerProc -and -not $ServerProc.HasExited) {
         Stop-Process -Id $ServerProc.Id -Force -ErrorAction SilentlyContinue
     }

@@ -23,7 +23,12 @@ else
 fi
 
 SERVER_PID=""
+DNS_PID=""
 cleanup() {
+  if [[ -n "$DNS_PID" ]] && kill -0 "$DNS_PID" >/dev/null 2>&1; then
+    kill "$DNS_PID" >/dev/null 2>&1 || true
+    wait "$DNS_PID" >/dev/null 2>&1 || true
+  fi
   if [[ -n "$SERVER_PID" ]] && kill -0 "$SERVER_PID" >/dev/null 2>&1; then
     kill "$SERVER_PID" >/dev/null 2>&1 || true
     wait "$SERVER_PID" >/dev/null 2>&1 || true
@@ -57,6 +62,12 @@ sleep 1
 "$PY" -m recon_demo active portscan --target 127.0.0.1 --ports 22,80,443,8080 --authorized --format html --out reports/backup/active_lab_portscan.html
 "$PY" -m recon_demo active traceroute --target 127.0.0.1 --authorized --format json --out reports/backup/active_lab_traceroute.json
 "$PY" -m recon_demo active traceroute --target 127.0.0.1 --authorized --format html --out reports/backup/active_lab_traceroute.html
+
+"$PY" scripts/lab_dns_server.py >/dev/null 2>&1 &
+DNS_PID="$!"
+sleep 1
+"$PY" -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format json --out reports/backup/active_lab_dns.json
+"$PY" -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format html --out reports/backup/active_lab_dns.html
 
 "$PY" -m recon_demo email-header --file samples/sample_email.eml --format json --out reports/backup/email_header.json
 "$PY" -m recon_demo email-header --file samples/sample_email.eml --format md --out reports/backup/email_header.md

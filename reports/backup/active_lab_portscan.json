@@ -1,8 +1,9 @@
 {
+  "authorization_banner": "AUTHORIZED LAB ONLY",
   "available": true,
   "ceh_ref": "M02-Ch07-PortScan",
   "error": null,
-  "has_active": false,
+  "has_active": true,
   "module": "port_scan",
   "passive": false,
   "ports_scanned": [

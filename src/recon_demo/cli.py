@@ -119,6 +119,20 @@ def _run_doctor() -> int:
     return 0 if offline_ready else 1
 
 
+def _print_stdout(text: str) -> None:
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    try:
+        text.encode(encoding)
+    except (LookupError, UnicodeEncodeError):
+        reconfigure = getattr(sys.stdout, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except (AttributeError, OSError, ValueError):
+                pass
+    print(text)
+
+
 def _emit_output(payload: Any, fmt: str, out_path: str | None) -> None:
     formatters = {
         "json": json_report,
@@ -132,7 +146,7 @@ def _emit_output(payload: Any, fmt: str, out_path: str | None) -> None:
         written = formatter.write(payload, out_path)
         print(f"Report written to {written}")
     else:
-        print(formatter.render(payload))
+        _print_stdout(formatter.render(payload))
 
 
 def _handle_passive(args: argparse.Namespace) -> dict[str, Any]:
@@ -438,7 +452,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             logger.info("module=%s target=%s status=ok", module_label, target_label)
             return 0
         if args.command == "report":
-            loaded = json_report.load_report(args.input)
+            loaded = json_report.load_report_data(args.input)
             _emit_output(loaded, fmt, out_path)
             logger.info("module=%s target=%s status=ok", module_label, target_label)
             return 0
@@ -446,7 +460,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         logger.info("module=%s target=%s status=denied", module_label, target_label)
         print(f"Scope or authorization denied: {exc}", file=sys.stderr)
         return 2
-    except (ValueError, FileNotFoundError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, FileNotFoundError, OSError) as exc:
         logger.info("module=%s target=%s status=error", module_label, target_label)
         print(f"Error: {exc}", file=sys.stderr)
         return 1

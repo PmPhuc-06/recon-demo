@@ -6,8 +6,10 @@ passive:
 active:
   allowed_domains:
     - lab.local
+    - localhost
   allowed_cidrs:
     - 127.0.0.0/8
+    - ::1/128
     - 192.168.56.0/24
   max_ports: 20
 

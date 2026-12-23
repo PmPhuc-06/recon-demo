@@ -4,9 +4,9 @@
 
 - **Target:** `example.com`
 - **Scope snapshot:** `passive`
-- **Started at:** `2026-12-16T17:59:15+00:00`
-- **Finished at:** `2026-12-16T17:59:24+00:00`
-- **Generated at:** `2026-12-16T17:59:24+00:00`
+- **Started at:** `2026-12-23T02:51:50+00:00`
+- **Finished at:** `2026-12-23T02:52:00+00:00`
+- **Generated at:** `2026-12-23T02:52:00+00:00`
 
 ### Danh sách module
 
@@ -19,7 +19,7 @@
 | 5 | reverse_dns | 2001:db8::10 | PASSIVE | M02-Ch07-DNS | ERROR |
 | 6 | reverse_dns | 198.51.100.25 | PASSIVE | M02-Ch07-DNS | ERROR |
 | 7 | ip_geolocation | 192.0.2.10 | OFFLINE-SAMPLE | M02-Ch07-GeoIP | OK |
-| 8 | ip_geolocation | 2001:db8::10 | OFFLINE-SAMPLE | M02-Ch07-GeoIP | ERROR |
+| 8 | ip_geolocation | 2001:db8::10 | OFFLINE-SAMPLE | M02-Ch07-GeoIP | OK |
 | 9 | ip_geolocation | 198.51.100.25 | OFFLINE-SAMPLE | M02-Ch07-GeoIP | OK |
 | 10 | archive_org | example.com | PASSIVE | M02-Ch04-Archive | OK |
 | 11 | dork | example.com | PASSIVE | M02-Ch03-GoogleHacking | OK |
@@ -30,8 +30,8 @@
 |---|---|
 | categories | {"network": 7, "organization": 4, "system": 0} |
 | emails_count | 3 |
-| error_sources | ["reverse_dns(192.0.2.10)", "reverse_dns(2001:db8::10)", "reverse_dns(198.51.100.25)", "ip_geolocation(2001:db8::10)"] |
-| findings_with_errors | 4 |
+| error_sources | ["reverse_dns(192.0.2.10)", "reverse_dns(2001:db8::10)", "reverse_dns(198.51.100.25)"] |
+| findings_with_errors | 3 |
 | hosts_count | 3 |
 | ips_collected | ["192.0.2.10", "2001:db8::10", "198.51.100.25"] |
 | ips_count | 3 |
@@ -92,8 +92,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-16T17:59:15+00:00`
-- **Evidence Path:** `reports\evidence\dns_lookup_example.com_20261216T175915Z.txt`
+- **Timestamp:** `2026-12-23T02:51:50+00:00`
+- **Evidence Path:** `reports\evidence\dns_lookup_example.com_20261223T025150Z.txt`
 
 ```json
 {
@@ -214,8 +214,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-WHOIS`
-- **Timestamp:** `2026-12-16T17:59:15+00:00`
-- **Evidence Path:** `reports\evidence\whois_lookup_example.com_20261216T175915Z.txt`
+- **Timestamp:** `2026-12-23T02:51:50+00:00`
+- **Evidence Path:** `reports\evidence\whois_lookup_example.com_20261223T025150Z.txt`
 
 ```json
 {
@@ -258,8 +258,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch11-Automation`
-- **Timestamp:** `2026-12-16T17:59:15+00:00`
-- **Evidence Path:** `reports\evidence\harvester_example.com_20261216T175915Z.txt`
+- **Timestamp:** `2026-12-23T02:51:50+00:00`
+- **Evidence Path:** `reports\evidence\harvester_example.com_20261223T025150Z.txt`
 
 ```json
 {
@@ -299,8 +299,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `192.0.2.10`
 - **Source:** `socket.gethostbyaddr`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-16T17:59:20+00:00`
-- **Evidence Path:** `reports\evidence\reverse_dns_192.0.2.10_20261216T175920Z.txt`
+- **Timestamp:** `2026-12-23T02:51:55+00:00`
+- **Evidence Path:** `reports\evidence\reverse_dns_192.0.2.10_20261223T025155Z.txt`
 - **ERROR:** `[Errno 11004] host not found`
 
 ```json
@@ -323,8 +323,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `2001:db8::10`
 - **Source:** `socket.gethostbyaddr`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-16T17:59:20+00:00`
-- **Evidence Path:** `reports\evidence\reverse_dns_2001_db8_10_20261216T175920Z.txt`
+- **Timestamp:** `2026-12-23T02:51:55+00:00`
+- **Evidence Path:** `reports\evidence\reverse_dns_2001_db8_10_20261223T025155Z.txt`
 - **ERROR:** `[Errno 11004] host not found`
 
 ```json
@@ -347,8 +347,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `198.51.100.25`
 - **Source:** `socket.gethostbyaddr`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-16T17:59:24+00:00`
-- **Evidence Path:** `reports\evidence\reverse_dns_198.51.100.25_20261216T175924Z.txt`
+- **Timestamp:** `2026-12-23T02:51:59+00:00`
+- **Evidence Path:** `reports\evidence\reverse_dns_198.51.100.25_20261223T025159Z.txt`
 - **ERROR:** `[Errno 11004] host not found`
 
 ```json
@@ -371,8 +371,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `192.0.2.10`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-GeoIP`
-- **Timestamp:** `2026-12-16T17:59:24+00:00`
-- **Evidence Path:** `reports\evidence\ip_geolocation_192.0.2.10_20261216T175924Z.txt`
+- **Timestamp:** `2026-12-23T02:51:59+00:00`
+- **Evidence Path:** `reports\evidence\ip_geolocation_192.0.2.10_20261223T025159Z.txt`
 
 ```json
 {
@@ -404,15 +404,26 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `2001:db8::10`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-GeoIP`
-- **Timestamp:** `2026-12-16T17:59:24+00:00`
-- **Evidence Path:** `reports\evidence\ip_geolocation_2001_db8_10_20261216T175924Z.txt`
-- **ERROR:** `IP 2001:db8::10 not found in offline sample.`
+- **Timestamp:** `2026-12-23T02:51:59+00:00`
+- **Evidence Path:** `reports\evidence\ip_geolocation_2001_db8_10_20261223T025159Z.txt`
 
 ```json
 {
   "available": true,
-  "data": null,
-  "error": "IP 2001:db8::10 not found in offline sample.",
+  "data": {
+    "asn": "AS64496",
+    "city": "Los Angeles",
+    "country": "United States",
+    "country_code": "US",
+    "ip": "2001:db8::10",
+    "latitude": 34.0522,
+    "longitude": -118.2437,
+    "note": "RFC 3849 IPv6 documentation prefix synthetic sample",
+    "org": "TEST-NET-1 Documentation Prefix",
+    "region": "California",
+    "timezone": "America/Los_Angeles"
+  },
+  "error": null,
   "module": "ip_geolocation",
   "passive": true,
   "source": "offline sample",
@@ -426,8 +437,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `198.51.100.25`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-GeoIP`
-- **Timestamp:** `2026-12-16T17:59:24+00:00`
-- **Evidence Path:** `reports\evidence\ip_geolocation_198.51.100.25_20261216T175924Z.txt`
+- **Timestamp:** `2026-12-23T02:52:00+00:00`
+- **Evidence Path:** `reports\evidence\ip_geolocation_198.51.100.25_20261223T025159Z.txt`
 
 ```json
 {
@@ -459,8 +470,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `url_builder`
 - **CEH Ref:** `M02-Ch04-Archive`
-- **Timestamp:** `2026-12-16T17:59:24+00:00`
-- **Evidence Path:** `reports\evidence\archive_org_example.com_20261216T175924Z.txt`
+- **Timestamp:** `2026-12-23T02:52:00+00:00`
+- **Evidence Path:** `reports\evidence\archive_org_example.com_20261223T025200Z.txt`
 
 ```json
 {
@@ -485,8 +496,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `dork_builder`
 - **CEH Ref:** `M02-Ch03-GoogleHacking`
-- **Timestamp:** `2026-12-16T17:59:24+00:00`
-- **Evidence Path:** `reports\evidence\dork_example.com_20261216T175924Z.txt`
+- **Timestamp:** `2026-12-23T02:52:00+00:00`
+- **Evidence Path:** `reports\evidence\dork_example.com_20261223T025200Z.txt`
 
 ```json
 {

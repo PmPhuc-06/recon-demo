@@ -139,6 +139,8 @@ def run_pipeline(
 ) -> ReconReport:
     """Execute the passive reconnaissance pipeline for a scoped domain."""
     opts = _coerce_options(options)
+    opts.source = harvester.validate_source(opts.source)
+    opts.limit = harvester.validate_limit(opts.limit)
     guard = ScopeGuard(opts.config_path)
     target = guard.require_passive(domain)
 

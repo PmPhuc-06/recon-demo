@@ -1,0 +1,22 @@
+{
+  "authorization_banner": "AUTHORIZED LAB ONLY",
+  "available": true,
+  "ceh_ref": "M02-Ch07-DNS-Active",
+  "error": null,
+  "has_active": true,
+  "module": "dns_active",
+  "passive": false,
+  "raw": "Server:  UnKnown\nAddress:  127.0.0.1\n\nName:    localhost\nAddress:  127.0.0.1\n\n",
+  "record_type": "A",
+  "records": [
+    "Server:  UnKnown",
+    "Address:  127.0.0.1",
+    "Name:    localhost",
+    "Address:  127.0.0.1"
+  ],
+  "schema_version": 1,
+  "server": "127.0.0.1",
+  "source": "nslookup",
+  "target": "localhost",
+  "verified_ip": "::1"
+}

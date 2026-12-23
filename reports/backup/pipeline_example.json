@@ -164,12 +164,12 @@
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\dns_lookup_example.com_20261216T175915Z.txt",
+      "evidence_path": "reports\\evidence\\dns_lookup_example.com_20261223T025150Z.txt",
       "module": "dns_lookup",
       "passive": true,
       "source": "offline sample",
       "target": "example.com",
-      "timestamp": "2026-12-16T17:59:15+00:00"
+      "timestamp": "2026-12-23T02:51:50+00:00"
     },
     {
       "category": "organization",
@@ -207,12 +207,12 @@
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\whois_lookup_example.com_20261216T175915Z.txt",
+      "evidence_path": "reports\\evidence\\whois_lookup_example.com_20261223T025150Z.txt",
       "module": "whois_lookup",
       "passive": true,
       "source": "offline sample",
       "target": "example.com",
-      "timestamp": "2026-12-16T17:59:15+00:00"
+      "timestamp": "2026-12-23T02:51:50+00:00"
     },
     {
       "category": "organization",
@@ -247,12 +247,12 @@
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\harvester_example.com_20261216T175915Z.txt",
+      "evidence_path": "reports\\evidence\\harvester_example.com_20261223T025150Z.txt",
       "module": "harvester",
       "passive": true,
       "source": "offline sample",
       "target": "example.com",
-      "timestamp": "2026-12-16T17:59:15+00:00"
+      "timestamp": "2026-12-23T02:51:50+00:00"
     },
     {
       "category": "network",
@@ -269,12 +269,12 @@
         "target": "192.0.2.10"
       },
       "error": "[Errno 11004] host not found",
-      "evidence_path": "reports\\evidence\\reverse_dns_192.0.2.10_20261216T175920Z.txt",
+      "evidence_path": "reports\\evidence\\reverse_dns_192.0.2.10_20261223T025155Z.txt",
       "module": "reverse_dns",
       "passive": true,
       "source": "socket.gethostbyaddr",
       "target": "192.0.2.10",
-      "timestamp": "2026-12-16T17:59:20+00:00"
+      "timestamp": "2026-12-23T02:51:55+00:00"
     },
     {
       "category": "network",
@@ -291,12 +291,12 @@
         "target": "2001:db8::10"
       },
       "error": "[Errno 11004] host not found",
-      "evidence_path": "reports\\evidence\\reverse_dns_2001_db8_10_20261216T175920Z.txt",
+      "evidence_path": "reports\\evidence\\reverse_dns_2001_db8_10_20261223T025155Z.txt",
       "module": "reverse_dns",
       "passive": true,
       "source": "socket.gethostbyaddr",
       "target": "2001:db8::10",
-      "timestamp": "2026-12-16T17:59:20+00:00"
+      "timestamp": "2026-12-23T02:51:55+00:00"
     },
     {
       "category": "network",
@@ -313,12 +313,12 @@
         "target": "198.51.100.25"
       },
       "error": "[Errno 11004] host not found",
-      "evidence_path": "reports\\evidence\\reverse_dns_198.51.100.25_20261216T175924Z.txt",
+      "evidence_path": "reports\\evidence\\reverse_dns_198.51.100.25_20261223T025159Z.txt",
       "module": "reverse_dns",
       "passive": true,
       "source": "socket.gethostbyaddr",
       "target": "198.51.100.25",
-      "timestamp": "2026-12-16T17:59:24+00:00"
+      "timestamp": "2026-12-23T02:51:59+00:00"
     },
     {
       "category": "network",
@@ -345,32 +345,44 @@
         "target": "192.0.2.10"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\ip_geolocation_192.0.2.10_20261216T175924Z.txt",
+      "evidence_path": "reports\\evidence\\ip_geolocation_192.0.2.10_20261223T025159Z.txt",
       "module": "ip_geolocation",
       "passive": true,
       "source": "offline sample",
       "target": "192.0.2.10",
-      "timestamp": "2026-12-16T17:59:24+00:00"
+      "timestamp": "2026-12-23T02:51:59+00:00"
     },
     {
       "category": "network",
       "ceh_ref": "M02-Ch07-GeoIP",
       "data": {
         "available": true,
-        "data": null,
-        "error": "IP 2001:db8::10 not found in offline sample.",
+        "data": {
+          "asn": "AS64496",
+          "city": "Los Angeles",
+          "country": "United States",
+          "country_code": "US",
+          "ip": "2001:db8::10",
+          "latitude": 34.0522,
+          "longitude": -118.2437,
+          "note": "RFC 3849 IPv6 documentation prefix synthetic sample",
+          "org": "TEST-NET-1 Documentation Prefix",
+          "region": "California",
+          "timezone": "America/Los_Angeles"
+        },
+        "error": null,
         "module": "ip_geolocation",
         "passive": true,
         "source": "offline sample",
         "target": "2001:db8::10"
       },
-      "error": "IP 2001:db8::10 not found in offline sample.",
-      "evidence_path": "reports\\evidence\\ip_geolocation_2001_db8_10_20261216T175924Z.txt",
+      "error": null,
+      "evidence_path": "reports\\evidence\\ip_geolocation_2001_db8_10_20261223T025159Z.txt",
       "module": "ip_geolocation",
       "passive": true,
       "source": "offline sample",
       "target": "2001:db8::10",
-      "timestamp": "2026-12-16T17:59:24+00:00"
+      "timestamp": "2026-12-23T02:51:59+00:00"
     },
     {
       "category": "network",
@@ -397,12 +409,12 @@
         "target": "198.51.100.25"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\ip_geolocation_198.51.100.25_20261216T175924Z.txt",
+      "evidence_path": "reports\\evidence\\ip_geolocation_198.51.100.25_20261223T025159Z.txt",
       "module": "ip_geolocation",
       "passive": true,
       "source": "offline sample",
       "target": "198.51.100.25",
-      "timestamp": "2026-12-16T17:59:24+00:00"
+      "timestamp": "2026-12-23T02:52:00+00:00"
     },
     {
       "category": "organization",
@@ -422,12 +434,12 @@
         "wayback_url": "https://web.archive.org/web/*/example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\archive_org_example.com_20261216T175924Z.txt",
+      "evidence_path": "reports\\evidence\\archive_org_example.com_20261223T025200Z.txt",
       "module": "archive_org",
       "passive": true,
       "source": "url_builder",
       "target": "example.com",
-      "timestamp": "2026-12-16T17:59:24+00:00"
+      "timestamp": "2026-12-23T02:52:00+00:00"
     },
     {
       "category": "organization",
@@ -488,16 +500,16 @@
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\dork_example.com_20261216T175924Z.txt",
+      "evidence_path": "reports\\evidence\\dork_example.com_20261223T025200Z.txt",
       "module": "dork",
       "passive": true,
       "source": "dork_builder",
       "target": "example.com",
-      "timestamp": "2026-12-16T17:59:24+00:00"
+      "timestamp": "2026-12-23T02:52:00+00:00"
     }
   ],
-  "finished_at": "2026-12-16T17:59:24+00:00",
-  "generated_at": "2026-12-16T17:59:24+00:00",
+  "finished_at": "2026-12-23T02:52:00+00:00",
+  "generated_at": "2026-12-23T02:52:00+00:00",
   "has_active": false,
   "modules": [
     {
@@ -556,7 +568,7 @@
   ],
   "schema_version": 1,
   "scope": "passive",
-  "started_at": "2026-12-16T17:59:15+00:00",
+  "started_at": "2026-12-23T02:51:50+00:00",
   "summary": {
     "categories": {
       "network": 7,
@@ -567,10 +579,9 @@
     "error_sources": [
       "reverse_dns(192.0.2.10)",
       "reverse_dns(2001:db8::10)",
-      "reverse_dns(198.51.100.25)",
-      "ip_geolocation(2001:db8::10)"
+      "reverse_dns(198.51.100.25)"
     ],
-    "findings_with_errors": 4,
+    "findings_with_errors": 3,
     "hosts_count": 3,
     "ips_collected": [
       "192.0.2.10",

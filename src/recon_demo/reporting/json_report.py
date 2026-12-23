@@ -39,7 +39,12 @@ def to_payload(data: ReconReport | dict[str, Any]) -> dict[str, Any]:
     if "finished_at" in payload and "generated_at" not in payload:
         payload["generated_at"] = payload["finished_at"]
 
-    has_active = any(
+    single_module_active = (
+        not isinstance(data, ReconReport)
+        and "findings" not in payload
+        and payload.get("passive") is False
+    )
+    has_active = single_module_active or any(
         not (f.passive if isinstance(f, Finding) else bool(f.get("passive", True)))
         for f in findings_raw
     )
@@ -73,17 +78,28 @@ def write(data: ReconReport | dict[str, Any], out_path: str | Path) -> Path:
     return path
 
 
-def load_report(path: str | Path) -> ReconReport:
-    """Load a JSON report file back into a ReconReport instance."""
-    file_path = Path(path)
-    raw = json.loads(file_path.read_text(encoding="utf-8"))
-    if not isinstance(raw, dict):
-        raise ValueError(f"Expected JSON object in report file: {file_path}")
+def _require_field(raw: dict[str, Any], field: str, context: str) -> Any:
+    if field not in raw:
+        raise ValueError(f"Invalid {context}: missing required field {field!r}.")
+    return raw[field]
+
+
+def _report_from_dict(raw: dict[str, Any], file_path: Path) -> ReconReport:
+    findings_raw = raw.get("findings") or []
+    if not isinstance(findings_raw, list):
+        raise ValueError(f"Invalid report schema in {file_path}: 'findings' must be a list.")
 
     findings: list[Finding] = []
-    for item in raw.get("findings") or []:
+    for index, item in enumerate(findings_raw):
         if not isinstance(item, dict):
-            raise ValueError("Invalid finding entry in JSON report.")
+            raise ValueError(f"Invalid finding entry #{index} in JSON report.")
+        for field in ("module", "category", "target", "source", "passive", "timestamp"):
+            _require_field(item, field, f"finding entry #{index}")
+        data = item.get("data")
+        if data is None:
+            data = {}
+        if not isinstance(data, dict):
+            raise ValueError(f"Invalid finding entry #{index}: 'data' must be an object.")
         findings.append(
             Finding(
                 module=str(item["module"]),
@@ -91,13 +107,22 @@ def load_report(path: str | Path) -> ReconReport:
                 target=str(item["target"]),
                 source=str(item["source"]),
                 passive=bool(item["passive"]),
-                data=dict(item.get("data") or {}),
+                data=dict(data),
                 timestamp=str(item["timestamp"]),
                 evidence_path=item.get("evidence_path"),
                 ceh_ref=item.get("ceh_ref"),
                 error=item.get("error"),
             )
         )
+
+    for field in ("target", "scope", "started_at"):
+        _require_field(raw, field, f"report schema in {file_path}")
+
+    summary = raw.get("summary")
+    if summary is None:
+        summary = {}
+    if not isinstance(summary, dict):
+        raise ValueError(f"Invalid report schema in {file_path}: 'summary' must be an object.")
 
     finished_at = raw.get("finished_at") or raw.get("generated_at")
     return ReconReport(
@@ -106,7 +131,37 @@ def load_report(path: str | Path) -> ReconReport:
         findings=findings,
         started_at=str(raw["started_at"]),
         finished_at=str(finished_at) if finished_at is not None else None,
-        summary=dict(raw.get("summary") or {}),
+        summary=dict(summary),
         risk_notes=[str(note) for note in (raw.get("risk_notes") or [])],
         ai_analysis=raw.get("ai_analysis"),
     )
+
+
+def load_report_data(path: str | Path) -> ReconReport | dict[str, Any]:
+    """Load either a full ReconReport JSON or a single-module output JSON dictionary."""
+    file_path = Path(path)
+    raw = json.loads(file_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"Expected JSON object in report file: {file_path}")
+
+    if "findings" in raw:
+        return _report_from_dict(raw, file_path)
+
+    module_name = raw.get("module")
+    if not isinstance(module_name, str) or not module_name.strip():
+        raise ValueError(
+            f"Invalid report JSON in {file_path}: expected a full report with 'findings' "
+            "or a module output with a non-empty 'module' field."
+        )
+    return raw
+
+
+def load_report(path: str | Path) -> ReconReport:
+    """Load a full JSON report file back into a ReconReport instance."""
+    file_path = Path(path)
+    raw = json.loads(file_path.read_text(encoding="utf-8"))
+    if not isinstance(raw, dict):
+        raise ValueError(f"Expected JSON object in report file: {file_path}")
+    if "findings" not in raw:
+        raise ValueError(f"Invalid report schema in {file_path}: missing required field 'findings'.")
+    return _report_from_dict(raw, file_path)

@@ -111,8 +111,10 @@ passive:
 active:
   allowed_domains:
     - lab.local
+    - localhost
   allowed_cidrs:
     - 127.0.0.0/8
+    - ::1/128
     - 192.168.56.0/24
   max_ports: 20
 
@@ -133,9 +135,9 @@ report:
 - **Ủy quyền hai lớp cho Active Recon (`ScopeGuard.require_active`)**: Kiểm tra tuần tự:
   1. Cờ `--authorized` bắt buộc phải được bật.
   2. Biến môi trường `RECON_AUTH_TOKEN` khác rỗng và khớp token truyền vào thông qua `hmac.compare_digest` (so sánh hằng thời gian).
-  3. Mục tiêu thuộc phạm vi lab (`127.0.0.0/8`, `192.168.56.0/24`, `lab.local`). Nếu mục tiêu là tên miền, `ScopeGuard` phân giải mọi bản ghi `A`/`AAAA` bằng `socket.getaddrinfo`, xác minh mọi IP đều nằm trong `active.allowed_cidrs`, và trả về IP đã xác minh để module active kết nối trực tiếp tới IP đó.
+  3. Mục tiêu thuộc phạm vi lab (`127.0.0.0/8`, `::1/128`, `192.168.56.0/24`, `lab.local`, `localhost`). Nếu mục tiêu là tên miền, `ScopeGuard` phân giải mọi bản ghi `A`/`AAAA` bằng `socket.getaddrinfo`, xác minh mọi IP đều nằm trong `active.allowed_cidrs`, và trả về IP đã xác minh để module active kết nối trực tiếp tới IP đó.
 - **An toàn thực thi & Chứng cứ**: Mọi binary ngoài đi qua `core/safe_exec.py` (`shell=False`, danh sách argv, cắt `stdout` 4000 và `stderr` 1000 ký tự). Chứng cứ lưu tại `reports/evidence/` kèm băm `SHA-256` ở dòng đầu tiên.
-- **Đạo đức nghề nghiệp**: Chỉ dùng công cụ trên tên miền mẫu (`example.com`) hoặc mạng phòng lab tự dựng (`127.0.0.1`, `192.168.56.0/24`, `lab.local`) với sự cho phép rõ ràng.
+- **Đạo đức nghề nghiệp**: Chỉ dùng công cụ trên tên miền mẫu (`example.com`) hoặc mạng phòng lab tự dựng (`127.0.0.1`, `::1`, `localhost`, `192.168.56.0/24`, `lab.local`) với sự cho phép rõ ràng.
 
 ---
 
@@ -162,17 +164,18 @@ Module_2/
 │   ├── demo_email_awareness.ps1 / .sh        # Kịch bản demo phân tích email-header và sinh awareness plan
 │   ├── demo_passive.ps1 / .sh                # Kịch bản demo các lệnh passive đơn lẻ xuất Markdown
 │   ├── demo_pipeline.ps1 / .sh               # Kịch bản demo pipeline tự động xuất HTML dashboard
+│   ├── lab_dns_server.py                     # Máy chủ DNS UDP tối thiểu cho lab localhost (127.0.0.1:53)
 │   └── make_backup.ps1 / .sh                 # Sinh bộ báo cáo dự phòng cho cả 4 kịch bản demo vào reports/backup/
 ├── reports/
 │   ├── .gitkeep                              # Giữ thư mục reports trong Git
-│   └── backup/                               # Chứa bộ đầu ra dự phòng cho passive, pipeline, active lab, email & awareness
+│   └── backup/                               # Chứa bộ đầu ra dự phòng cho passive, pipeline, active lab (portscan/traceroute/dns), email & awareness
 ├── src/recon_demo/
 │   ├── __init__.py                           # Khai báo phiên bản gói recon_demo
 │   ├── __main__.py                           # Điểm vào cho lệnh python -m recon_demo
 │   ├── ai_analyzer.py                        # Phân tích rule-based và chế độ online AI fallback
 │   ├── cli.py                                # Giao diện dòng lệnh argparse cho toàn bộ subcommands
 │   ├── models.py                             # Dataclass Finding và ReconReport (finalize / generated_at)
-│   ├── orchestrator.py                       # Điều phối pipeline thu thập thụ động 8 bước
+│   ├── orchestrator.py                       # Điều phối pipeline thu thập thụ động 9 bước
 │   ├── core/
 │   │   ├── __init__.py                       # Export các hàm/lớp lõi trong core
 │   │   ├── evidence.py                       # Lưu và kiểm chứng file chứng cứ kèm SHA-256 ở dòng đầu
@@ -226,12 +229,12 @@ Module_2/
 
 ### Quy ước mã thoát (Exit Codes)
 - `0`: Thực thi thành công.
-- `1`: Lỗi tham số, sai định dạng đầu vào, vượt giới hạn cổng hoặc lỗi tệp.
+- `1`: Lỗi tham số (kể cả `--source`/`--limit` của `pipeline` được validate sớm), sai định dạng đầu vào/schema JSON, vượt giới hạn cổng hoặc lỗi tệp.
 - `2`: Bị từ chối do vi phạm phạm vi (`scope`), thiếu `--authorized`, sai `RECON_AUTH_TOKEN`, hoặc lỗi cú pháp CLI.
 
 ### Cờ chung
-- `--format {json,md,html}`: Chọn định dạng xuất báo cáo (mặc định `json`).
-- `--out <PATH>`: Ghi đầu ra ra tệp thay vì in ra stdout.
+- `--format {json,md,html}`: Chọn định dạng xuất báo cáo (mặc định `json`). Lệnh `doctor` không dùng `--format`/`--out`.
+- `--out <PATH>`: Ghi đầu ra ra tệp thay vì in ra stdout; khi in ra stdout trên Windows, CLI tự chuyển sang UTF-8 nếu code page không hiển thị được tiếng Việt.
 
 ### Chi tiết từng lệnh
 
@@ -290,13 +293,17 @@ Module_2/
    ```powershell
    python -m recon_demo pipeline --domain example.com --offline --format json --out reports/example.json
    ```
+   Tùy chọn `--source`, `--limit`, `--ai-online`; `--source` và `--limit` được validate sớm dùng chung với `passive harvest`, nếu sai thì dừng ngay với mã thoát `1` (không ghi evidence).
 
 10. **`active dns|traceroute|portscan` — Thu thập chủ động trong Lab**
     ```powershell
     python -m recon_demo active portscan --target 127.0.0.1 --ports 22,80,443 --authorized --token lab-secret-token
     python -m recon_demo active traceroute --target 127.0.0.1 --authorized
+    python scripts/lab_dns_server.py
+    python -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized
     python -m recon_demo active dns --domain lab.local --type A --server 127.0.0.1 --authorized
     ```
+    `scripts/lab_dns_server.py` là máy chủ DNS UDP tối thiểu trên `127.0.0.1:53` để demo `active dns` offline/localhost; `lab.local` cần được trỏ trong file `hosts` như mục 9.
 
 11. **`email-header` — Phân tích tiêu đề `.eml` ngoại tuyến**
     ```powershell
@@ -312,6 +319,7 @@ Module_2/
     ```powershell
     python -m recon_demo report --input reports/example.json --format html --out reports/example.html
     ```
+    Nhận cả full `ReconReport` lẫn JSON của một module đơn lẻ (qua `json_report.load_report_data()`); JSON/schema không hợp lệ được báo lỗi gọn với mã thoát `1`.
 
 ---
 
@@ -371,6 +379,7 @@ Module_2/
 2. **Với máy ảo VirtualBox / VMware (`192.168.56.0/24`)**:
    - Cấu hình card mạng Host-Only có dải `192.168.56.0/24` (ví dụ VM mục tiêu tại `192.168.56.10`).
    - Nếu dùng tên miền `lab.local`, trỏ bản ghi trong file `hosts` của máy thực hành về `127.0.0.1` hoặc `192.168.56.10`.
+   - Để thử `active dns` trên `localhost` không cần cài DNS server ngoài, chạy `python scripts/lab_dns_server.py` (UDP `127.0.0.1:53`, trả `A localhost -> 127.0.0.1` và `A lab.local -> 192.168.56.10`).
 3. Đặt token ủy quyền:
    ```powershell
    $env:RECON_AUTH_TOKEN = "lab-secret-token"
@@ -380,10 +389,11 @@ Module_2/
 ```powershell
 python -m recon_demo active portscan --target 127.0.0.1 --ports 22,80,443,8080 --authorized --format html --out reports/demo_active_portscan.html
 python -m recon_demo active traceroute --target 127.0.0.1 --authorized
+python -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format html --out reports/demo_active_dns.html
 ```
 - CLI luôn in cảnh báo `[!] AUTHORIZED LAB ONLY` ra `stderr`.
-- Cổng `8080` khi bật `http.server` trả trạng thái `open` với dịch vụ `http-alt`; cổng không lắng nghe trả `closed` hoặc `filtered`.
-- Báo cáo HTML/Markdown/JSON xuất từ module active tự động gắn banner `AUTHORIZED LAB ONLY`.
+- Cổng `8080` khi bật `http.server` trả trạng thái `open`; tên dịch vụ phụ thuộc hệ điều hành (`http-alt` hoặc `unknown` tùy bảng service của OS). Cổng không lắng nghe trả `closed` hoặc `filtered`.
+- Báo cáo HTML/Markdown/JSON xuất từ module active tự động gắn banner `AUTHORIZED LAB ONLY` (`has_active: true`).
 
 ---
 
@@ -413,7 +423,7 @@ Sinh 2 tệp phòng thủ:
 
 Mọi định dạng đều sử dụng `finished_at` làm mốc `generated_at` cố định (không thay đổi khi kết xuất lại cùng một `ReconReport`).
 
-- **JSON (`json_report.py`)**: Có `schema_version = 1`, `sort_keys=True`, và hàm `load_report(path)` để nạp lại thành `ReconReport`.
+- **JSON (`json_report.py`)**: Có `schema_version = 1`, `sort_keys=True`; `load_report(path)` nạp full `ReconReport`, `load_report_data(path)` nhận cả full report lẫn single-module JSON dict. Single-module có `"passive": false` tự đặt `has_active: true` và `authorization_banner: "AUTHORIZED LAB ONLY"`. Khi in ra stdout trên Windows, CLI tự chuyển UTF-8 nếu code page không hiển thị được tiếng Việt.
 - **Markdown (`markdown_report.py`)**: Chứa bảng tổng hợp, chi tiết từng finding, `ai_analysis`, `risk_notes`, và tự động tính độ dài hàng rào backtick dài hơn mọi chuỗi backtick xuất hiện trong dữ liệu.
 - **HTML Dashboard (`html_report.py`)**: Giao diện Dashboard tự chứa 100% offline dùng CSS custom properties inline (`--bg`, `--surface`, `--border`, `--text`, `--muted`, `--accent`, `--ok`, `--warn`, `--danger`), thẻ KPI Summary, badge `PASSIVE`/`ACTIVE`/`OFFLINE-SAMPLE`/`ERROR`, bảng cho WHOIS/DNS/Harvester/Port Scan, không JavaScript, không CDN ngoài và `html.escape` toàn bộ dữ liệu động.
 
@@ -431,7 +441,7 @@ python -m recon_demo report --input reports/backup/pipeline_example.json --forma
 |---|---|---|---|---|
 | 1 | Kiểm tra môi trường & Passive đơn lẻ | `scripts/demo_passive.ps1` / `.sh` | ~15 giây | Bảng `doctor` + các file `reports/demo_passive_*.md` |
 | 2 | Pipeline tự động & AI Dashboard | `scripts/demo_pipeline.ps1` / `.sh` | ~15 giây | `reports/demo_pipeline.html` |
-| 3 | Active Lab (HTTP 8080 + Port Scan + Tracert) | `scripts/demo_active_lab.ps1` / `.sh` | ~25 giây | `reports/demo_active_portscan.html` (có `AUTHORIZED LAB ONLY`) |
+| 3 | Active Lab (HTTP 8080 + Port Scan + Tracert + DNS) | `scripts/demo_active_lab.ps1` / `.sh` | ~25 giây | `reports/demo_active_portscan.html`, `reports/demo_active_traceroute.html`, `reports/demo_active_dns.html` (đều có `AUTHORIZED LAB ONLY`) |
 | 4 | Phân tích Email Header & Awareness | `scripts/demo_email_awareness.ps1` / `.sh` | ~5 giây | `reports/demo_email_header.json`, `reports/awareness/*.md` |
 | 5 | Tạo bộ báo cáo dự phòng đầy đủ | `scripts/make_backup.ps1` / `.sh` | ~30 giây | Toàn bộ file dự phòng cho 4 kịch bản trong `reports/backup/` |
 
@@ -457,7 +467,7 @@ Bao phủ 12 tệp kiểm thử (`tests/test_*.py`): kiểm soát phạm vi `Sco
 1. Chạy trước `scripts\make_backup.ps1 --no-pause` (hoặc `./scripts/make_backup.sh --no-pause`) để tạo sẵn đầy đủ bộ kết quả cho cả 4 kịch bản demo tại `reports/backup/`:
    - Kịch bản Passive: `passive_whois.{json,md}`, `passive_dns.{json,md}`, `passive_archive.{json,md}`, `passive_harvest.{json,md}`
    - Kịch bản Pipeline: `pipeline_example.json`, `pipeline_example.md`, `pipeline_example.html`
-   - Kịch bản Active Lab: `active_lab_portscan.{json,html}`, `active_lab_traceroute.{json,html}` (kèm nhãn `AUTHORIZED LAB ONLY`)
+   - Kịch bản Active Lab: `active_lab_portscan.{json,html}`, `active_lab_traceroute.{json,html}`, `active_lab_dns.{json,html}` (kèm nhãn `AUTHORIZED LAB ONLY`)
    - Kịch bản Email & Awareness: `email_header.{json,md}`, `awareness/simulation_plan.md`, `awareness/awareness_report.md`
 2. Nếu mất mạng khi trình diễn, chuyển ngay sang cờ `--offline` trên các lệnh `passive`/`pipeline` hoặc mở trực tiếp tệp `reports/backup/pipeline_example.html` và `reports/backup/active_lab_portscan.html` bằng trình duyệt (hoạt động 100% offline).
 
@@ -482,15 +492,17 @@ Bao phủ 12 tệp kiểm thử (`tests/test_*.py`): kiểm soát phạm vi `Sco
 | `Scope or authorization denied: Target '...' is outside passive allowed_domains.` (exit 2) | Tên miền không nằm trong `passive.allowed_domains` của `config/scopes.yaml` | Dùng `example.com` / `lab.local` hoặc cập nhật `config/scopes.yaml` cho tên miền được phép |
 | `Active recon requires --authorized flag.` (exit 2) | Gọi module `active` thiếu cờ `--authorized` | Bổ sung cờ `--authorized` khi chạy trong phạm vi lab |
 | `RECON_AUTH_TOKEN environment variable is not set or empty.` (exit 2) | Chưa thiết lập biến môi trường `RECON_AUTH_TOKEN` | Chạy `$env:RECON_AUTH_TOKEN = "lab-secret-token"` (PowerShell) hoặc `export RECON_AUTH_TOKEN="lab-secret-token"` (bash) |
-| `whois binary not installed... use --offline` | Máy chưa cài lệnh `whois` và TCP/43 bị chặn | Thêm cờ `--offline` hoặc cài gói `whois` |
+| `whois binary not installed and TCP/43 fallback failed... use --offline` | Máy chưa cài binary `whois` và fallback TCP/43 (qua `whois.iana.org` + referral) bị chặn. Lưu ý: fallback TCP/43 **chỉ được thử khi thiếu binary `whois`**; nếu binary có nhưng trả lỗi thì module báo lỗi luôn | Thêm cờ `--offline` hoặc cài gói `whois` |
 | `Port range '...' exceeds maximum allowed ports (20).` (exit 1) | Số lượng cổng vượt quá `active.max_ports` | Thu hẹp dải cổng `<= 20` cổng |
+| Tên dịch vụ cổng `8080` là `unknown` thay vì `http-alt` | `socket.getservbyport` đọc bảng dịch vụ của hệ điều hành; Windows có thể không ánh xạ `8080/tcp` | Đây là khác biệt theo OS, trạng thái `open` vẫn chính xác; không cần xử lý |
+| `Error: Unsupported theHarvester source ...` hoặc `limit must be an integer...` (exit 1) | `pipeline` validate sớm `--source`/`--limit` dùng chung với `passive harvest` | Dùng nguồn trong whitelist (`crtsh`, `duckduckgo`, `rapiddns`, `hackertarget`, `otx`) và `1 <= limit <= 200` |
 | `An Application Control policy has blocked this file` khi chạy `recon-demo.exe` | Chính sách Windows chặn file `.exe` trong `venv\Scripts\` | Dùng `.\venv\Scripts\python.exe -m recon_demo ...` |
 
 ---
 
 ## 16. Giới hạn đã biết
 
-- **Phạm vi cố định**: Mặc định chỉ cho phép `example.com` và `lab.local` (passive) cùng `127.0.0.0/8`, `192.168.56.0/24`, `lab.local` (active).
+- **Phạm vi cố định**: Mặc định chỉ cho phép `example.com` và `lab.local` (passive) cùng `127.0.0.0/8`, `::1/128`, `192.168.56.0/24`, `lab.local`, `localhost` (active).
 - **Giới hạn quét cổng**: Chỉ thực hiện TCP connect scan cho tối đa `20` cổng mỗi lần; không hỗ trợ UDP scan, SYN stealth scan hoặc khai thác lỗ hổng.
 - **Độ trễ Windows Loopback RST**: Trên Windows, kết nối TCP tới cổng đóng trên `127.0.0.1` mất ~2 giây để nhận `ConnectionRefusedError`; nếu đặt `timeout` quá ngắn (`0.5s`), cổng đóng có thể được phân loại là `filtered`.
 - **Reverse DNS khi offline**: Trong `pipeline --offline`, bước `reverse_dns` vẫn gọi `socket.gethostbyaddr` của hệ điều hành đối với IP thu thập được nên có thể phát sinh độ trễ tra cứu PTR ngắn nếu mạng cục bộ không phản hồi.
@@ -509,3 +521,20 @@ Bao phủ 12 tệp kiểm thử (`tests/test_*.py`): kiểm soát phạm vi `Sco
 | Tài liệu nhạy cảm hoặc trang quản trị bị lập chỉ mục (`Google Dork`) và lưu trữ lịch sử (`Archive.org`) | `M02-Ch03-GoogleHacking`, `M02-Ch04-Archive` | Chặn truy cập trang quản trị từ Internet (VPN/IP allowlist), rà soát `robots.txt`/header `X-Robots-Tag`, không lưu trữ tệp cấu hình/sao lưu trong thư mục web công khai. |
 | Dịch vụ/cổng không cần thiết mở trên máy chủ lab (`port_scan`) | `M02-Ch07-PortScan` | Đóng các cổng không sử dụng, cấu hình tường lửa theo nguyên tắc từ chối mặc định (default-deny) và giám sát quét cổng qua IDS/IPS. |
 | Nguy cơ giả mạo danh tính và phishing nhắm vào nhân sự | `M02-Ch10-Awareness` | Tổ chức diễn tập tabletop định kỳ, yêu cầu xác minh ngoài băng tần cho yêu cầu tài chính/quyền truy cập và cung cấp nút báo cáo email đáng ngờ một chạm. |
+
+---
+
+## 18. Bảng đối chiếu 10 Learning Objectives — CEHv13 Module 02
+
+| # | Learning Objective | Phần cài đặt thực hành trong dự án | Phần lý thuyết / minh họa bổ sung | Mức độ |
+|---|---|---|---|---|
+| 01 | Footprinting Concepts (Passive vs Active) | `core/scope_guard.py` tách `require_passive`/`require_active`, `--authorized` + `RECON_AUTH_TOKEN` (`hmac.compare_digest`), nhãn `PASSIVE`/`ACTIVE`/`OFFLINE-SAMPLE` trong báo cáo | Giải thích vì sao WHOIS/DNS truy vấn trung gian là passive, còn portscan/traceroute/active DNS là active | Đầy đủ |
+| 02 | Search Engines (Google Dorks/GHDB, Shodan, IoT/FTP) | `passive/dork.py` sinh/validate Google Dork, đánh dấu toán tử deprecated (`cache`, `related`, `info`, `link`); `reports/backup/pipeline_example.*` có dork mẫu | GHDB, Shodan/FatBoy/IoT search, tìm kiếm FTP ẩn và lọc kết quả: trình bày ở mức lý thuyết/minh họa trong báo cáo, không gọi API hay quét Internet | Một phần (thực hành Dork + lý thuyết còn lại) |
+| 03 | Internet Research Services (Subdomains, Archive, OS Fingerprinting, People/Job, Dark Web) | `passive/archive_org.py` dựng URL Wayback/CDX; `harvester.py` thu subdomain/host/email/IP/URL; `passive/dns_lookup.py` lấy A/AAAA/MX/NS/TXT/SOA/CNAME | OS Fingerprinting (TTL, TCP/IP stack, banner), tìm kiếm People/Job, Dark Web/Onion research: lý thuyết và biện pháp phòng thủ, không thực thi | Một phần |
+| 04 | Social Networking Sites (LinkedIn, Harvester, Username/Email OSINT) | `passive/harvester.py` wrapper `theHarvester` với whitelist nguồn công khai (`crtsh`, `duckduckgo`, `rapiddns`, `hackertarget`, `otx`) và chế độ offline sample | LinkedIn/OSINT nhân sự, username enumeration (Sherlock-style), email verification (Hunter/Holehe-style): minh họa lý thuyết, không thu thập dữ liệu cá nhân thật | Một phần |
+| 05 | Whois Footprinting & IP Geolocation | `passive/whois_lookup.py` (CLI `whois`, TCP/43 + referral, parse đầy đủ, offline sample), `passive/ip_geolocation.py` (offline sample + `RECON_GEOIP_URL`, IPv4/IPv6) | Giải thích WHOIS redaction, DNSSEC và giới hạn độ chính xác GeoIP | Đầy đủ |
+| 06 | DNS Footprinting & Reverse DNS | `passive/dns_lookup.py` (dig/nslookup/socket, whitelist record, SPF/DMARC observations), `passive/reverse_dns.py`, `active/dns_active.py` + `reports/backup/active_lab_dns.*` với `scripts/lab_dns_server.py` | Quy trình phân tích zone/NS, AXFR và phòng thủ DNSSEC chỉ trình bày lý thuyết (không thực hiện zone transfer trái phép) | Đầy đủ |
+| 07 | Network (Traceroute) & Email Footprinting (Header analysis) | `active/traceroute.py` (tracert/traceroute + parse hop/RTT), `active/port_scan.py` (TCP connect giới hạn 20 cổng), `active/email_header.py` (Received chain, SPF/DKIM/DMARC, flag giả mạo, chặn path traversal) | Cách đọc hop/RTT và chuỗi `Received` để truy vết nguồn gửi | Đầy đủ |
+| 08 | Social Engineering Footprinting | `awareness/se_plan.py` sinh `simulation_plan.md` và `awareness_report.md` (tabletop, dấu hiệu phishing/pretexting, quy trình báo cáo sự cố) | Kỹ thuật pretexting/phishing reconnaissance ở mức nhận diện phòng thủ | **Awareness Only**: không soạn/gửi email lừa đảo, không thu thập thông tin nhân sự, không quét mục tiêu trái phép |
+| 09 | Automate Footprinting using Advanced Tools & AI | `orchestrator.run_pipeline()` (pipeline 9 bước, 11 findings mặc định), `ai_analyzer.py` (rule-based risk/countermeasures/prompt + online AI fallback), wrapper `dig`/`whois`/`nslookup`/`tracert`/`theHarvester`, xuất JSON/MD/HTML offline | Mô tả luồng dữ liệu, cách đọc `ai_analysis`, giới hạn chế độ online cần `RECON_AI_ENDPOINT`/`RECON_AI_API_KEY` | Đầy đủ |
+| 10 | Footprinting Countermeasures | `ai_analyzer.py` + bảng mục 17 ánh xạ từng phát hiện sang biện pháp (WHOIS privacy, SPF `-all`/DKIM/DMARC `p=reject`, DNSSEC, MFA FIDO2, rà soát subdomain/TXT token) | Checklist phòng thủ trong `reports/backup/awareness/awareness_report.md` | Đầy đủ |

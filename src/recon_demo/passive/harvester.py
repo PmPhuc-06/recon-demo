@@ -64,6 +64,26 @@ def _read_harvester_json(output_dir: Path, base_name: str) -> dict[str, Any] | N
     return None
 
 
+def validate_source(source: str) -> str:
+    """Validate and normalize a theHarvester public source name."""
+    if not isinstance(source, str) or not source.strip():
+        raise ValueError("theHarvester source must be a non-empty string.")
+    src = source.strip().lower()
+    if src not in ALLOWED_SOURCES:
+        raise ValueError(
+            f"Unsupported theHarvester source {source!r}; "
+            f"allowed public sources: {sorted(ALLOWED_SOURCES)}."
+        )
+    return src
+
+
+def validate_limit(limit: int) -> int:
+    """Validate a theHarvester result limit."""
+    if not isinstance(limit, int) or isinstance(limit, bool) or not (1 <= limit <= MAX_LIMIT):
+        raise ValueError(f"limit must be an integer between 1 and {MAX_LIMIT}.")
+    return limit
+
+
 def harvest(
     domain: str,
     source: str = "crtsh",
@@ -73,18 +93,8 @@ def harvest(
 ) -> dict[str, Any]:
     """Run theHarvester against a passive-scoped domain using whitelisted public sources."""
     target = ScopeGuard(config_path).require_passive(domain)
-
-    if not isinstance(source, str) or not source.strip():
-        raise ValueError("theHarvester source must be a non-empty string.")
-    src = source.strip().lower()
-    if src not in ALLOWED_SOURCES:
-        raise ValueError(
-            f"Unsupported theHarvester source {source!r}; "
-            f"allowed public sources: {sorted(ALLOWED_SOURCES)}."
-        )
-
-    if not isinstance(limit, int) or isinstance(limit, bool) or not (1 <= limit <= MAX_LIMIT):
-        raise ValueError(f"limit must be an integer between 1 and {MAX_LIMIT}.")
+    src = validate_source(source)
+    limit = validate_limit(limit)
 
     if offline:
         raw_samples = json.loads(_sample_harvester_path().read_text(encoding="utf-8"))
