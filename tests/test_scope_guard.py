@@ -98,3 +98,17 @@ def test_scope_guard_accepts_custom_path(tmp_path: Path) -> None:
     assert guard.require_passive("api.custom.test") == "api.custom.test"
     with pytest.raises(PermissionError):
         guard.require_passive("example.com")
+
+
+def test_passive_ip_allows_scoped_and_rejects_public_or_invalid() -> None:
+    guard = ScopeGuard()
+    assert guard.require_passive_ip("192.0.2.10") == "192.0.2.10"
+    assert guard.require_passive_ip("127.0.0.1") == "127.0.0.1"
+    assert guard.require_passive_ip("2001:db8::10") == "2001:db8::10"
+    assert guard.require_passive_ip("192.168.56.10") == "192.168.56.10"
+
+    with pytest.raises(PermissionError, match="outside passive allowed_cidrs"):
+        guard.require_passive_ip("8.8.8.8")
+
+    with pytest.raises(ValueError):
+        guard.require_passive_ip("not-an-ip")

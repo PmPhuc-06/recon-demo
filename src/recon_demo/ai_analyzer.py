@@ -32,8 +32,13 @@ def _extract_dns_insights(
     observations = data.get("observations") or []
     mx_records = (records.get("MX") or {}).get("records") or []
     ns_records = (records.get("NS") or {}).get("records") or []
-    txt_records = (records.get("TXT") or {}).get("records") or []
-    dmarc_records = ((data.get("dmarc") or {}).get("records")) or []
+    txt_entry = records.get("TXT") or {}
+    dmarc_entry = data.get("dmarc") or {}
+    txt_records = txt_entry.get("records") or []
+    dmarc_records = dmarc_entry.get("records") or []
+    txt_ok = bool(txt_entry.get("available"))
+    dmarc_status = str(dmarc_entry.get("status") or "").upper()
+    dmarc_ok = bool(dmarc_entry.get("available")) or dmarc_status == "NXDOMAIN"
 
     stats["mx_count"] = len(mx_records)
     stats["ns_count"] = len(ns_records)
@@ -58,38 +63,39 @@ def _extract_dns_insights(
         stats["has_mx"] = True
         spf_text = " ".join(str(x) for x in txt_records).lower()
         dmarc_text = " ".join(str(x) for x in dmarc_records).lower()
-        if "v=spf1" not in spf_text:
-            risk_items.append(
-                {
-                    "title": "MX records present without SPF policy",
-                    "severity": "medium",
-                    "ceh_ref": "M02-Ch07-DNS",
-                    "evidence": f"MX={mx_records}",
-                }
-            )
-            countermeasures.append(
-                {
-                    "ceh_ref": "M02-Ch07-DNS",
-                    "action": "Publish a strict SPF TXT record ending with -all for mail domains.",
-                }
-            )
-        elif "+all" in spf_text or "~all" in spf_text:
-            risk_items.append(
-                {
-                    "title": "Permissive SPF policy detected",
-                    "severity": "medium",
-                    "ceh_ref": "M02-Ch07-DNS",
-                    "evidence": "SPF uses +all or ~all",
-                }
-            )
-            countermeasures.append(
-                {
-                    "ceh_ref": "M02-Ch07-DNS",
-                    "action": "Tighten SPF policy from ~all/+all to -all after validating authorized senders.",
-                }
-            )
+        if txt_ok:
+            if "v=spf1" not in spf_text:
+                risk_items.append(
+                    {
+                        "title": "MX records present without SPF policy",
+                        "severity": "medium",
+                        "ceh_ref": "M02-Ch07-DNS",
+                        "evidence": f"MX={mx_records}",
+                    }
+                )
+                countermeasures.append(
+                    {
+                        "ceh_ref": "M02-Ch07-DNS",
+                        "action": "Publish a strict SPF TXT record ending with -all for mail domains.",
+                    }
+                )
+            elif "+all" in spf_text or "~all" in spf_text:
+                risk_items.append(
+                    {
+                        "title": "Permissive SPF policy detected",
+                        "severity": "medium",
+                        "ceh_ref": "M02-Ch07-DNS",
+                        "evidence": "SPF uses +all or ~all",
+                    }
+                )
+                countermeasures.append(
+                    {
+                        "ceh_ref": "M02-Ch07-DNS",
+                        "action": "Tighten SPF policy from ~all/+all to -all after validating authorized senders.",
+                    }
+                )
 
-        if "v=dmarc1" not in dmarc_text or "p=none" in dmarc_text:
+        if dmarc_ok and ("v=dmarc1" not in dmarc_text or "p=none" in dmarc_text):
             risk_items.append(
                 {
                     "title": "DMARC enforcement missing or set to monitor-only",

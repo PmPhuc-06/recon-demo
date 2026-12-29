@@ -56,15 +56,19 @@
       "data": {
         "dmarc": {
           "available": true,
+          "command": "offline sample",
           "error": null,
           "module": "dns_lookup",
           "passive": true,
+          "raw": "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com",
           "record_type": "TXT",
           "records": [
             "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
           ],
           "source": "offline sample",
-          "target": "_dmarc.example.com"
+          "status": "NOERROR",
+          "target": "_dmarc.example.com",
+          "ttl": null
         },
         "errors": {},
         "module": "dns_lookup",
@@ -77,99 +81,127 @@
         "records": {
           "A": {
             "available": true,
+            "command": "offline sample",
             "error": null,
             "module": "dns_lookup",
             "passive": true,
+            "raw": "192.0.2.10",
             "record_type": "A",
             "records": [
               "192.0.2.10"
             ],
             "source": "offline sample",
-            "target": "example.com"
+            "status": "NOERROR",
+            "target": "example.com",
+            "ttl": null
           },
           "AAAA": {
             "available": true,
+            "command": "offline sample",
             "error": null,
             "module": "dns_lookup",
             "passive": true,
+            "raw": "2001:db8::10",
             "record_type": "AAAA",
             "records": [
               "2001:db8::10"
             ],
             "source": "offline sample",
-            "target": "example.com"
+            "status": "NOERROR",
+            "target": "example.com",
+            "ttl": null
           },
           "CNAME": {
             "available": true,
+            "command": "offline sample",
             "error": null,
             "module": "dns_lookup",
             "passive": true,
+            "raw": "",
             "record_type": "CNAME",
             "records": [],
             "source": "offline sample",
-            "target": "example.com"
+            "status": "NOERROR",
+            "target": "example.com",
+            "ttl": null
           },
           "MX": {
             "available": true,
+            "command": "offline sample",
             "error": null,
             "module": "dns_lookup",
             "passive": true,
+            "raw": "10 mail.example.com.",
             "record_type": "MX",
             "records": [
               "10 mail.example.com."
             ],
             "source": "offline sample",
-            "target": "example.com"
+            "status": "NOERROR",
+            "target": "example.com",
+            "ttl": null
           },
           "NS": {
             "available": true,
+            "command": "offline sample",
             "error": null,
             "module": "dns_lookup",
             "passive": true,
+            "raw": "a.iana-servers.net.\nb.iana-servers.net.",
             "record_type": "NS",
             "records": [
               "a.iana-servers.net.",
               "b.iana-servers.net."
             ],
             "source": "offline sample",
-            "target": "example.com"
+            "status": "NOERROR",
+            "target": "example.com",
+            "ttl": null
           },
           "SOA": {
             "available": true,
+            "command": "offline sample",
             "error": null,
             "module": "dns_lookup",
             "passive": true,
+            "raw": "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600",
             "record_type": "SOA",
             "records": [
               "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600"
             ],
             "source": "offline sample",
-            "target": "example.com"
+            "status": "NOERROR",
+            "target": "example.com",
+            "ttl": null
           },
           "TXT": {
             "available": true,
+            "command": "offline sample",
             "error": null,
             "module": "dns_lookup",
             "passive": true,
+            "raw": "v=spf1 -all\ngoogle-site-verification=sample-demo-token-001",
             "record_type": "TXT",
             "records": [
               "v=spf1 -all",
               "google-site-verification=sample-demo-token-001"
             ],
             "source": "offline sample",
-            "target": "example.com"
+            "status": "NOERROR",
+            "target": "example.com",
+            "ttl": null
           }
         },
         "source": "offline sample",
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\dns_lookup_example.com_20261223T025150Z.txt",
+      "evidence_path": "reports\\evidence\\dns_lookup_example.com_20261229T052317Z.txt",
       "module": "dns_lookup",
       "passive": true,
       "source": "offline sample",
       "target": "example.com",
-      "timestamp": "2026-12-23T02:51:50+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "organization",
@@ -190,9 +222,14 @@
             "b.iana-servers.net"
           ],
           "raw": "   Domain Name: EXAMPLE.COM\n   Registry Domain ID: 2336799_DOMAIN_COM-VRSN\n   Registrar WHOIS Server: whois.iana.org\n   Registrar URL: http://www.iana.org\n   Updated Date: 2024-08-14T07:01:44Z\n   Creation Date: 1995-08-14T04:00:00Z\n   Registry Expiry Date: 2025-08-13T04:00:00Z\n   Registrar: Reserved-Internet Assigned Numbers Authority\n   Registrar IANA ID: 376\n   Registrar Abuse Contact Email: abuse@iana.org\n   Registrar Abuse Contact Phone: +1.3108239358\n   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\n   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\n   Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\n   Registrant Organization: Internet Assigned Numbers Authority\n   Registrant Country: US\n   Registrant Email: hostmaster@example.com\n   Name Server: A.IANA-SERVERS.NET\n   Name Server: B.IANA-SERVERS.NET\n   DNSSEC: signedDelegation\n   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/\n>>> Last update of whois database: 2026-12-15T00:00:00Z <<<\n",
+          "redacted_fields": [],
           "registrant_country": "US",
+          "registrant_email": "hostmaster@example.com",
+          "registrant_name": null,
           "registrant_org": "Internet Assigned Numbers Authority",
+          "registrant_phone": null,
           "registrar": "Reserved-Internet Assigned Numbers Authority",
+          "registry_domain_id": "2336799_DOMAIN_COM-VRSN",
           "status": [
             "clientDeleteProhibited",
             "clientTransferProhibited",
@@ -207,12 +244,12 @@
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\whois_lookup_example.com_20261223T025150Z.txt",
+      "evidence_path": "reports\\evidence\\whois_lookup_example.com_20261229T052317Z.txt",
       "module": "whois_lookup",
       "passive": true,
       "source": "offline sample",
       "target": "example.com",
-      "timestamp": "2026-12-23T02:51:50+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "organization",
@@ -247,78 +284,89 @@
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\harvester_example.com_20261223T025150Z.txt",
+      "evidence_path": "reports\\evidence\\harvester_example.com_20261229T052317Z.txt",
       "module": "harvester",
       "passive": true,
       "source": "offline sample",
       "target": "example.com",
-      "timestamp": "2026-12-23T02:51:50+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "network",
       "ceh_ref": "M02-Ch07-DNS",
       "data": {
-        "addresses": [],
-        "aliases": [],
+        "addresses": [
+          "192.0.2.10"
+        ],
+        "aliases": [
+          "example.com"
+        ],
         "available": true,
-        "error": "[Errno 11004] host not found",
-        "hostname": null,
+        "error": null,
+        "hostname": "web.example.com",
         "module": "reverse_dns",
         "passive": true,
-        "source": "socket.gethostbyaddr",
+        "ptr_found": true,
+        "source": "offline sample",
         "target": "192.0.2.10"
       },
-      "error": "[Errno 11004] host not found",
-      "evidence_path": "reports\\evidence\\reverse_dns_192.0.2.10_20261223T025155Z.txt",
+      "error": null,
+      "evidence_path": "reports\\evidence\\reverse_dns_192.0.2.10_20261229T052317Z.txt",
       "module": "reverse_dns",
       "passive": true,
-      "source": "socket.gethostbyaddr",
+      "source": "offline sample",
       "target": "192.0.2.10",
-      "timestamp": "2026-12-23T02:51:55+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "network",
       "ceh_ref": "M02-Ch07-DNS",
       "data": {
-        "addresses": [],
+        "addresses": [
+          "2001:db8::10"
+        ],
         "aliases": [],
         "available": true,
-        "error": "[Errno 11004] host not found",
-        "hostname": null,
+        "error": null,
+        "hostname": "web6.example.com",
         "module": "reverse_dns",
         "passive": true,
-        "source": "socket.gethostbyaddr",
+        "ptr_found": true,
+        "source": "offline sample",
         "target": "2001:db8::10"
       },
-      "error": "[Errno 11004] host not found",
-      "evidence_path": "reports\\evidence\\reverse_dns_2001_db8_10_20261223T025155Z.txt",
+      "error": null,
+      "evidence_path": "reports\\evidence\\reverse_dns_2001_db8_10_20261229T052317Z.txt",
       "module": "reverse_dns",
       "passive": true,
-      "source": "socket.gethostbyaddr",
+      "source": "offline sample",
       "target": "2001:db8::10",
-      "timestamp": "2026-12-23T02:51:55+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "network",
       "ceh_ref": "M02-Ch07-DNS",
       "data": {
-        "addresses": [],
+        "addresses": [
+          "198.51.100.25"
+        ],
         "aliases": [],
         "available": true,
-        "error": "[Errno 11004] host not found",
-        "hostname": null,
+        "error": null,
+        "hostname": "portal.example.com",
         "module": "reverse_dns",
         "passive": true,
-        "source": "socket.gethostbyaddr",
+        "ptr_found": true,
+        "source": "offline sample",
         "target": "198.51.100.25"
       },
-      "error": "[Errno 11004] host not found",
-      "evidence_path": "reports\\evidence\\reverse_dns_198.51.100.25_20261223T025159Z.txt",
+      "error": null,
+      "evidence_path": "reports\\evidence\\reverse_dns_198.51.100.25_20261229T052317Z.txt",
       "module": "reverse_dns",
       "passive": true,
-      "source": "socket.gethostbyaddr",
+      "source": "offline sample",
       "target": "198.51.100.25",
-      "timestamp": "2026-12-23T02:51:59+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "network",
@@ -345,12 +393,12 @@
         "target": "192.0.2.10"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\ip_geolocation_192.0.2.10_20261223T025159Z.txt",
+      "evidence_path": "reports\\evidence\\ip_geolocation_192.0.2.10_20261229T052317Z.txt",
       "module": "ip_geolocation",
       "passive": true,
       "source": "offline sample",
       "target": "192.0.2.10",
-      "timestamp": "2026-12-23T02:51:59+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "network",
@@ -377,12 +425,12 @@
         "target": "2001:db8::10"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\ip_geolocation_2001_db8_10_20261223T025159Z.txt",
+      "evidence_path": "reports\\evidence\\ip_geolocation_2001_db8_10_20261229T052317Z.txt",
       "module": "ip_geolocation",
       "passive": true,
       "source": "offline sample",
       "target": "2001:db8::10",
-      "timestamp": "2026-12-23T02:51:59+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "network",
@@ -409,12 +457,12 @@
         "target": "198.51.100.25"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\ip_geolocation_198.51.100.25_20261223T025159Z.txt",
+      "evidence_path": "reports\\evidence\\ip_geolocation_198.51.100.25_20261229T052317Z.txt",
       "module": "ip_geolocation",
       "passive": true,
       "source": "offline sample",
       "target": "198.51.100.25",
-      "timestamp": "2026-12-23T02:52:00+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "organization",
@@ -434,12 +482,12 @@
         "wayback_url": "https://web.archive.org/web/*/example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\archive_org_example.com_20261223T025200Z.txt",
+      "evidence_path": "reports\\evidence\\archive_org_example.com_20261229T052317Z.txt",
       "module": "archive_org",
       "passive": true,
       "source": "url_builder",
       "target": "example.com",
-      "timestamp": "2026-12-23T02:52:00+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     },
     {
       "category": "organization",
@@ -500,16 +548,16 @@
         "target": "example.com"
       },
       "error": null,
-      "evidence_path": "reports\\evidence\\dork_example.com_20261223T025200Z.txt",
+      "evidence_path": "reports\\evidence\\dork_example.com_20261229T052317Z.txt",
       "module": "dork",
       "passive": true,
       "source": "dork_builder",
       "target": "example.com",
-      "timestamp": "2026-12-23T02:52:00+00:00"
+      "timestamp": "2026-12-29T05:23:17+00:00"
     }
   ],
-  "finished_at": "2026-12-23T02:52:00+00:00",
-  "generated_at": "2026-12-23T02:52:00+00:00",
+  "finished_at": "2026-12-29T05:23:17+00:00",
+  "generated_at": "2026-12-29T05:23:17+00:00",
   "has_active": false,
   "modules": [
     {
@@ -525,15 +573,15 @@
       "module": "harvester"
     },
     {
-      "label": "PASSIVE",
+      "label": "OFFLINE-SAMPLE",
       "module": "reverse_dns"
     },
     {
-      "label": "PASSIVE",
+      "label": "OFFLINE-SAMPLE",
       "module": "reverse_dns"
     },
     {
-      "label": "PASSIVE",
+      "label": "OFFLINE-SAMPLE",
       "module": "reverse_dns"
     },
     {
@@ -568,7 +616,7 @@
   ],
   "schema_version": 1,
   "scope": "passive",
-  "started_at": "2026-12-23T02:51:50+00:00",
+  "started_at": "2026-12-29T05:23:17+00:00",
   "summary": {
     "categories": {
       "network": 7,
@@ -576,12 +624,8 @@
       "system": 0
     },
     "emails_count": 3,
-    "error_sources": [
-      "reverse_dns(192.0.2.10)",
-      "reverse_dns(2001:db8::10)",
-      "reverse_dns(198.51.100.25)"
-    ],
-    "findings_with_errors": 3,
+    "error_sources": [],
+    "findings_with_errors": 0,
     "hosts_count": 3,
     "ips_collected": [
       "192.0.2.10",

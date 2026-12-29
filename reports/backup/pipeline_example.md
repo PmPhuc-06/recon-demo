@@ -4,9 +4,9 @@
 
 - **Target:** `example.com`
 - **Scope snapshot:** `passive`
-- **Started at:** `2026-12-23T02:51:50+00:00`
-- **Finished at:** `2026-12-23T02:52:00+00:00`
-- **Generated at:** `2026-12-23T02:52:00+00:00`
+- **Started at:** `2026-12-29T05:23:17+00:00`
+- **Finished at:** `2026-12-29T05:23:17+00:00`
+- **Generated at:** `2026-12-29T05:23:17+00:00`
 
 ### Danh sách module
 
@@ -15,9 +15,9 @@
 | 1 | dns_lookup | example.com | OFFLINE-SAMPLE | M02-Ch07-DNS | OK |
 | 2 | whois_lookup | example.com | OFFLINE-SAMPLE | M02-Ch07-WHOIS | OK |
 | 3 | harvester | example.com | OFFLINE-SAMPLE | M02-Ch11-Automation | OK |
-| 4 | reverse_dns | 192.0.2.10 | PASSIVE | M02-Ch07-DNS | ERROR |
-| 5 | reverse_dns | 2001:db8::10 | PASSIVE | M02-Ch07-DNS | ERROR |
-| 6 | reverse_dns | 198.51.100.25 | PASSIVE | M02-Ch07-DNS | ERROR |
+| 4 | reverse_dns | 192.0.2.10 | OFFLINE-SAMPLE | M02-Ch07-DNS | OK |
+| 5 | reverse_dns | 2001:db8::10 | OFFLINE-SAMPLE | M02-Ch07-DNS | OK |
+| 6 | reverse_dns | 198.51.100.25 | OFFLINE-SAMPLE | M02-Ch07-DNS | OK |
 | 7 | ip_geolocation | 192.0.2.10 | OFFLINE-SAMPLE | M02-Ch07-GeoIP | OK |
 | 8 | ip_geolocation | 2001:db8::10 | OFFLINE-SAMPLE | M02-Ch07-GeoIP | OK |
 | 9 | ip_geolocation | 198.51.100.25 | OFFLINE-SAMPLE | M02-Ch07-GeoIP | OK |
@@ -30,8 +30,8 @@
 |---|---|
 | categories | {"network": 7, "organization": 4, "system": 0} |
 | emails_count | 3 |
-| error_sources | ["reverse_dns(192.0.2.10)", "reverse_dns(2001:db8::10)", "reverse_dns(198.51.100.25)"] |
-| findings_with_errors | 3 |
+| error_sources | [] |
+| findings_with_errors | 0 |
 | hosts_count | 3 |
 | ips_collected | ["192.0.2.10", "2001:db8::10", "198.51.100.25"] |
 | ips_count | 3 |
@@ -92,22 +92,26 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-23T02:51:50+00:00`
-- **Evidence Path:** `reports\evidence\dns_lookup_example.com_20261223T025150Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\dns_lookup_example.com_20261229T052317Z.txt`
 
 ```json
 {
   "dmarc": {
     "available": true,
+    "command": "offline sample",
     "error": null,
     "module": "dns_lookup",
     "passive": true,
+    "raw": "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com",
     "record_type": "TXT",
     "records": [
       "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
     ],
     "source": "offline sample",
-    "target": "_dmarc.example.com"
+    "status": "NOERROR",
+    "target": "_dmarc.example.com",
+    "ttl": null
   },
   "errors": {},
   "module": "dns_lookup",
@@ -120,87 +124,115 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
   "records": {
     "A": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "192.0.2.10",
       "record_type": "A",
       "records": [
         "192.0.2.10"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "AAAA": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "2001:db8::10",
       "record_type": "AAAA",
       "records": [
         "2001:db8::10"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "CNAME": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "",
       "record_type": "CNAME",
       "records": [],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "MX": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "10 mail.example.com.",
       "record_type": "MX",
       "records": [
         "10 mail.example.com."
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "NS": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "a.iana-servers.net.\nb.iana-servers.net.",
       "record_type": "NS",
       "records": [
         "a.iana-servers.net.",
         "b.iana-servers.net."
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "SOA": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600",
       "record_type": "SOA",
       "records": [
         "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "TXT": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "v=spf1 -all\ngoogle-site-verification=sample-demo-token-001",
       "record_type": "TXT",
       "records": [
         "v=spf1 -all",
         "google-site-verification=sample-demo-token-001"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     }
   },
   "source": "offline sample",
@@ -214,8 +246,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-WHOIS`
-- **Timestamp:** `2026-12-23T02:51:50+00:00`
-- **Evidence Path:** `reports\evidence\whois_lookup_example.com_20261223T025150Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\whois_lookup_example.com_20261229T052317Z.txt`
 
 ```json
 {
@@ -234,9 +266,14 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
       "b.iana-servers.net"
     ],
     "raw": "   Domain Name: EXAMPLE.COM\n   Registry Domain ID: 2336799_DOMAIN_COM-VRSN\n   Registrar WHOIS Server: whois.iana.org\n   Registrar URL: http://www.iana.org\n   Updated Date: 2024-08-14T07:01:44Z\n   Creation Date: 1995-08-14T04:00:00Z\n   Registry Expiry Date: 2025-08-13T04:00:00Z\n   Registrar: Reserved-Internet Assigned Numbers Authority\n   Registrar IANA ID: 376\n   Registrar Abuse Contact Email: abuse@iana.org\n   Registrar Abuse Contact Phone: +1.3108239358\n   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\n   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\n   Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\n   Registrant Organization: Internet Assigned Numbers Authority\n   Registrant Country: US\n   Registrant Email: hostmaster@example.com\n   Name Server: A.IANA-SERVERS.NET\n   Name Server: B.IANA-SERVERS.NET\n   DNSSEC: signedDelegation\n   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/\n>>> Last update of whois database: 2026-12-15T00:00:00Z <<<\n",
+    "redacted_fields": [],
     "registrant_country": "US",
+    "registrant_email": "hostmaster@example.com",
+    "registrant_name": null,
     "registrant_org": "Internet Assigned Numbers Authority",
+    "registrant_phone": null,
     "registrar": "Reserved-Internet Assigned Numbers Authority",
+    "registry_domain_id": "2336799_DOMAIN_COM-VRSN",
     "status": [
       "clientDeleteProhibited",
       "clientTransferProhibited",
@@ -258,8 +295,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch11-Automation`
-- **Timestamp:** `2026-12-23T02:51:50+00:00`
-- **Evidence Path:** `reports\evidence\harvester_example.com_20261223T025150Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\harvester_example.com_20261229T052317Z.txt`
 
 ```json
 {
@@ -293,74 +330,82 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 }
 ```
 
-### 4. `reverse_dns` (PASSIVE)
+### 4. `reverse_dns` (OFFLINE-SAMPLE)
 
 - **Category:** `network`
 - **Target:** `192.0.2.10`
-- **Source:** `socket.gethostbyaddr`
+- **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-23T02:51:55+00:00`
-- **Evidence Path:** `reports\evidence\reverse_dns_192.0.2.10_20261223T025155Z.txt`
-- **ERROR:** `[Errno 11004] host not found`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\reverse_dns_192.0.2.10_20261229T052317Z.txt`
 
 ```json
 {
-  "addresses": [],
-  "aliases": [],
+  "addresses": [
+    "192.0.2.10"
+  ],
+  "aliases": [
+    "example.com"
+  ],
   "available": true,
-  "error": "[Errno 11004] host not found",
-  "hostname": null,
+  "error": null,
+  "hostname": "web.example.com",
   "module": "reverse_dns",
   "passive": true,
-  "source": "socket.gethostbyaddr",
+  "ptr_found": true,
+  "source": "offline sample",
   "target": "192.0.2.10"
 }
 ```
 
-### 5. `reverse_dns` (PASSIVE)
+### 5. `reverse_dns` (OFFLINE-SAMPLE)
 
 - **Category:** `network`
 - **Target:** `2001:db8::10`
-- **Source:** `socket.gethostbyaddr`
+- **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-23T02:51:55+00:00`
-- **Evidence Path:** `reports\evidence\reverse_dns_2001_db8_10_20261223T025155Z.txt`
-- **ERROR:** `[Errno 11004] host not found`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\reverse_dns_2001_db8_10_20261229T052317Z.txt`
 
 ```json
 {
-  "addresses": [],
+  "addresses": [
+    "2001:db8::10"
+  ],
   "aliases": [],
   "available": true,
-  "error": "[Errno 11004] host not found",
-  "hostname": null,
+  "error": null,
+  "hostname": "web6.example.com",
   "module": "reverse_dns",
   "passive": true,
-  "source": "socket.gethostbyaddr",
+  "ptr_found": true,
+  "source": "offline sample",
   "target": "2001:db8::10"
 }
 ```
 
-### 6. `reverse_dns` (PASSIVE)
+### 6. `reverse_dns` (OFFLINE-SAMPLE)
 
 - **Category:** `network`
 - **Target:** `198.51.100.25`
-- **Source:** `socket.gethostbyaddr`
+- **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-DNS`
-- **Timestamp:** `2026-12-23T02:51:59+00:00`
-- **Evidence Path:** `reports\evidence\reverse_dns_198.51.100.25_20261223T025159Z.txt`
-- **ERROR:** `[Errno 11004] host not found`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\reverse_dns_198.51.100.25_20261229T052317Z.txt`
 
 ```json
 {
-  "addresses": [],
+  "addresses": [
+    "198.51.100.25"
+  ],
   "aliases": [],
   "available": true,
-  "error": "[Errno 11004] host not found",
-  "hostname": null,
+  "error": null,
+  "hostname": "portal.example.com",
   "module": "reverse_dns",
   "passive": true,
-  "source": "socket.gethostbyaddr",
+  "ptr_found": true,
+  "source": "offline sample",
   "target": "198.51.100.25"
 }
 ```
@@ -371,8 +416,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `192.0.2.10`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-GeoIP`
-- **Timestamp:** `2026-12-23T02:51:59+00:00`
-- **Evidence Path:** `reports\evidence\ip_geolocation_192.0.2.10_20261223T025159Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\ip_geolocation_192.0.2.10_20261229T052317Z.txt`
 
 ```json
 {
@@ -404,8 +449,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `2001:db8::10`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-GeoIP`
-- **Timestamp:** `2026-12-23T02:51:59+00:00`
-- **Evidence Path:** `reports\evidence\ip_geolocation_2001_db8_10_20261223T025159Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\ip_geolocation_2001_db8_10_20261229T052317Z.txt`
 
 ```json
 {
@@ -437,8 +482,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `198.51.100.25`
 - **Source:** `offline sample`
 - **CEH Ref:** `M02-Ch07-GeoIP`
-- **Timestamp:** `2026-12-23T02:52:00+00:00`
-- **Evidence Path:** `reports\evidence\ip_geolocation_198.51.100.25_20261223T025159Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\ip_geolocation_198.51.100.25_20261229T052317Z.txt`
 
 ```json
 {
@@ -470,8 +515,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `url_builder`
 - **CEH Ref:** `M02-Ch04-Archive`
-- **Timestamp:** `2026-12-23T02:52:00+00:00`
-- **Evidence Path:** `reports\evidence\archive_org_example.com_20261223T025200Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\archive_org_example.com_20261229T052317Z.txt`
 
 ```json
 {
@@ -496,8 +541,8 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.
 - **Target:** `example.com`
 - **Source:** `dork_builder`
 - **CEH Ref:** `M02-Ch03-GoogleHacking`
-- **Timestamp:** `2026-12-23T02:52:00+00:00`
-- **Evidence Path:** `reports\evidence\dork_example.com_20261223T025200Z.txt`
+- **Timestamp:** `2026-12-29T05:23:17+00:00`
+- **Evidence Path:** `reports\evidence\dork_example.com_20261229T052317Z.txt`
 
 ```json
 {

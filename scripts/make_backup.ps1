@@ -68,6 +68,10 @@ try {
 
     $DnsProc = Start-Process -FilePath $Py -ArgumentList @("scripts/lab_dns_server.py") -PassThru -WindowStyle Hidden
     Start-Sleep -Milliseconds 700
+    if ($DnsProc.HasExited) {
+        [Console]::Error.WriteLine("lab_dns_server.py exited early (UDP port 127.0.0.1:53 may be in use or require elevated privileges).")
+        exit 1
+    }
     & $Py -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format json --out reports/backup/active_lab_dns.json
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
     & $Py -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format html --out reports/backup/active_lab_dns.html

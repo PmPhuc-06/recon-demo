@@ -20,6 +20,8 @@ def test_cli_exit_codes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     assert out_json.is_file()
 
     payload = json.loads(out_json.read_text(encoding="utf-8"))
+    assert payload["summary"]["findings_with_errors"] == 0
+    assert payload["summary"]["error_sources"] == []
     ipv6_geo = [
         item
         for item in payload["findings"]
@@ -27,6 +29,15 @@ def test_cli_exit_codes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None
     ]
     assert ipv6_geo and ipv6_geo[0]["error"] is None
     assert ipv6_geo[0]["data"]["available"] is True
+
+    out_rdns = tmp_path / "rdns.json"
+    assert cli.main(["passive", "rdns", "--ip", "192.0.2.10", "--offline", "--out", str(out_rdns)]) == 0
+    rdns_payload = json.loads(out_rdns.read_text(encoding="utf-8"))
+    assert rdns_payload["hostname"] == "web.example.com"
+    assert rdns_payload["ptr_found"] is True
+
+    assert cli.main(["passive", "rdns", "--ip", "8.8.8.8"]) == 2
+    assert cli.main(["passive", "geoip", "--ip", "8.8.8.8"]) == 2
 
     out_html = tmp_path / "pipe.html"
     assert cli.main(["report", "--input", str(out_json), "--format", "html", "--out", str(out_html)]) == 0

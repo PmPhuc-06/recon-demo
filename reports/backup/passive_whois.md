@@ -48,6 +48,7 @@ Không có dữ liệu phân tích AI.
   "source": "offline sample",
   "data": {
     "domain_name": "example.com",
+    "registry_domain_id": "2336799_DOMAIN_COM-VRSN",
     "registrar": "Reserved-Internet Assigned Numbers Authority",
     "creation_date": "1995-08-14T04:00:00Z",
     "updated_date": "2024-08-14T07:01:44Z",
@@ -61,8 +62,12 @@ Không có dữ liệu phân tích AI.
       "clientTransferProhibited",
       "clientUpdateProhibited"
     ],
+    "registrant_name": null,
     "registrant_org": "Internet Assigned Numbers Authority",
     "registrant_country": "US",
+    "registrant_email": "hostmaster@example.com",
+    "registrant_phone": null,
+    "redacted_fields": [],
     "emails": [
       "abuse@iana.org",
       "hostmaster@example.com"

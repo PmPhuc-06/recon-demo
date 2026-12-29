@@ -16,6 +16,7 @@ def run_tool(
     args: Sequence[str],
     timeout: int = 15,
     supports_double_dash: bool = True,
+    max_stdout: int = MAX_STDOUT_CHARS,
 ) -> dict[str, Any]:
     """Execute an external binary safely using an argument list and bounded output."""
     if not isinstance(binary_name, str) or not binary_name.strip():
@@ -58,7 +59,7 @@ def run_tool(
             "available": True,
             "tool": binary_name,
             "returncode": -1,
-            "stdout": stdout_text[:MAX_STDOUT_CHARS],
+            "stdout": stdout_text[:max_stdout],
             "stderr": stderr_text[:MAX_STDERR_CHARS],
             "timed_out": True,
             "error": f"timed out after {timeout}s",
@@ -78,7 +79,7 @@ def run_tool(
         "available": True,
         "tool": binary_name,
         "returncode": proc.returncode,
-        "stdout": proc.stdout[:MAX_STDOUT_CHARS],
+        "stdout": proc.stdout[:max_stdout],
         "stderr": proc.stderr[:MAX_STDERR_CHARS],
         "timed_out": False,
         "error": None,

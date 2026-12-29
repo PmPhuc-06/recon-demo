@@ -1,15 +1,19 @@
 {
   "dmarc": {
     "available": true,
+    "command": "offline sample",
     "error": null,
     "module": "dns_lookup",
     "passive": true,
+    "raw": "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com",
     "record_type": "TXT",
     "records": [
       "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
     ],
     "source": "offline sample",
-    "target": "_dmarc.example.com"
+    "status": "NOERROR",
+    "target": "_dmarc.example.com",
+    "ttl": null
   },
   "errors": {},
   "has_active": false,
@@ -23,87 +27,115 @@
   "records": {
     "A": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "192.0.2.10",
       "record_type": "A",
       "records": [
         "192.0.2.10"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "AAAA": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "2001:db8::10",
       "record_type": "AAAA",
       "records": [
         "2001:db8::10"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "CNAME": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "",
       "record_type": "CNAME",
       "records": [],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "MX": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "10 mail.example.com.",
       "record_type": "MX",
       "records": [
         "10 mail.example.com."
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "NS": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "a.iana-servers.net.\nb.iana-servers.net.",
       "record_type": "NS",
       "records": [
         "a.iana-servers.net.",
         "b.iana-servers.net."
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "SOA": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600",
       "record_type": "SOA",
       "records": [
         "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     },
     "TXT": {
       "available": true,
+      "command": "offline sample",
       "error": null,
       "module": "dns_lookup",
       "passive": true,
+      "raw": "v=spf1 -all\ngoogle-site-verification=sample-demo-token-001",
       "record_type": "TXT",
       "records": [
         "v=spf1 -all",
         "google-site-verification=sample-demo-token-001"
       ],
       "source": "offline sample",
-      "target": "example.com"
+      "status": "NOERROR",
+      "target": "example.com",
+      "ttl": null
     }
   },
   "schema_version": 1,

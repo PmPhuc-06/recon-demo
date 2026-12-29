@@ -271,7 +271,7 @@ def run_pipeline(
         try:
             if not opts.offline:
                 limiter.acquire()
-            rdns_result = reverse_dns.reverse(ip_addr)
+            rdns_result = reverse_dns.reverse(ip_addr, offline=opts.offline)
             findings.append(
                 _build_finding(
                     module="reverse_dns",

@@ -53,6 +53,10 @@ Không có dữ liệu phân tích AI.
       "passive": true,
       "available": true,
       "source": "offline sample",
+      "status": "NOERROR",
+      "ttl": null,
+      "command": "offline sample",
+      "raw": "192.0.2.10",
       "records": [
         "192.0.2.10"
       ],
@@ -65,6 +69,10 @@ Không có dữ liệu phân tích AI.
       "passive": true,
       "available": true,
       "source": "offline sample",
+      "status": "NOERROR",
+      "ttl": null,
+      "command": "offline sample",
+      "raw": "2001:db8::10",
       "records": [
         "2001:db8::10"
       ],
@@ -77,6 +85,10 @@ Không có dữ liệu phân tích AI.
       "passive": true,
       "available": true,
       "source": "offline sample",
+      "status": "NOERROR",
+      "ttl": null,
+      "command": "offline sample",
+      "raw": "10 mail.example.com.",
       "records": [
         "10 mail.example.com."
       ],
@@ -89,6 +101,10 @@ Không có dữ liệu phân tích AI.
       "passive": true,
       "available": true,
       "source": "offline sample",
+      "status": "NOERROR",
+      "ttl": null,
+      "command": "offline sample",
+      "raw": "a.iana-servers.net.\nb.iana-servers.net.",
       "records": [
         "a.iana-servers.net.",
         "b.iana-servers.net."
@@ -102,6 +118,10 @@ Không có dữ liệu phân tích AI.
       "passive": true,
       "available": true,
       "source": "offline sample",
+      "status": "NOERROR",
+      "ttl": null,
+      "command": "offline sample",
+      "raw": "v=spf1 -all\ngoogle-site-verification=sample-demo-token-001",
       "records": [
         "v=spf1 -all",
         "google-site-verification=sample-demo-token-001"
@@ -115,6 +135,10 @@ Không có dữ liệu phân tích AI.
       "passive": true,
       "available": true,
       "source": "offline sample",
+      "status": "NOERROR",
+      "ttl": null,
+      "command": "offline sample",
+      "raw": "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600",
       "records": [
         "ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600"
       ],
@@ -127,6 +151,10 @@ Không có dữ liệu phân tích AI.
       "passive": true,
       "available": true,
       "source": "offline sample",
+      "status": "NOERROR",
+      "ttl": null,
+      "command": "offline sample",
+      "raw": "",
       "records": [],
       "error": null
     }
@@ -138,6 +166,10 @@ Không có dữ liệu phân tích AI.
     "passive": true,
     "available": true,
     "source": "offline sample",
+    "status": "NOERROR",
+    "ttl": null,
+    "command": "offline sample",
+    "raw": "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com",
     "records": [
       "v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com"
     ],

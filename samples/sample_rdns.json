@@ -1,0 +1,27 @@
+{
+  "192.0.2.10": {
+    "hostname": "web.example.com",
+    "aliases": ["example.com"],
+    "addresses": ["192.0.2.10"]
+  },
+  "198.51.100.25": {
+    "hostname": "portal.example.com",
+    "aliases": [],
+    "addresses": ["198.51.100.25"]
+  },
+  "2001:db8::10": {
+    "hostname": "web6.example.com",
+    "aliases": [],
+    "addresses": ["2001:db8::10"]
+  },
+  "192.168.56.10": {
+    "hostname": "web.lab.local",
+    "aliases": ["lab.local"],
+    "addresses": ["192.168.56.10"]
+  },
+  "127.0.0.1": {
+    "hostname": "localhost",
+    "aliases": [],
+    "addresses": ["127.0.0.1"]
+  }
+}

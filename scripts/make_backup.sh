@@ -66,6 +66,10 @@ sleep 1
 "$PY" scripts/lab_dns_server.py >/dev/null 2>&1 &
 DNS_PID="$!"
 sleep 1
+if ! kill -0 "$DNS_PID" >/dev/null 2>&1; then
+  echo "lab_dns_server.py exited early (UDP port 127.0.0.1:53 may be in use or require elevated privileges)." >&2
+  exit 1
+fi
 "$PY" -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format json --out reports/backup/active_lab_dns.json
 "$PY" -m recon_demo active dns --domain localhost --type A --server 127.0.0.1 --authorized --format html --out reports/backup/active_lab_dns.html
 

@@ -264,11 +264,11 @@ li {
       <div class="meta-grid">
         <div class="meta-item"><strong>Target</strong><code>example.com</code></div>
         <div class="meta-item"><strong>Scope Snapshot</strong><code>passive</code></div>
-        <div class="meta-item"><strong>Started At</strong><code>2026-12-23T02:51:50+00:00</code></div>
-        <div class="meta-item"><strong>Finished At</strong><code>2026-12-23T02:52:00+00:00</code></div>
-        <div class="meta-item"><strong>Generated At</strong><code>2026-12-23T02:52:00+00:00</code></div>
+        <div class="meta-item"><strong>Started At</strong><code>2026-12-29T05:23:17+00:00</code></div>
+        <div class="meta-item"><strong>Finished At</strong><code>2026-12-29T05:23:17+00:00</code></div>
+        <div class="meta-item"><strong>Generated At</strong><code>2026-12-29T05:23:17+00:00</code></div>
       </div>
-      <div class="pill-list"><span class='pill'><code>dns_lookup</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>whois_lookup</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>harvester</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>reverse_dns</code> <span class='badge badge-passive'>PASSIVE</span> <span class='badge badge-error'>ERROR</span></span><span class='pill'><code>reverse_dns</code> <span class='badge badge-passive'>PASSIVE</span> <span class='badge badge-error'>ERROR</span></span><span class='pill'><code>reverse_dns</code> <span class='badge badge-passive'>PASSIVE</span> <span class='badge badge-error'>ERROR</span></span><span class='pill'><code>ip_geolocation</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>ip_geolocation</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>ip_geolocation</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>archive_org</code> <span class='badge badge-passive'>PASSIVE</span></span><span class='pill'><code>dork</code> <span class='badge badge-passive'>PASSIVE</span></span></div>
+      <div class="pill-list"><span class='pill'><code>dns_lookup</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>whois_lookup</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>harvester</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>reverse_dns</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>reverse_dns</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>reverse_dns</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>ip_geolocation</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>ip_geolocation</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>ip_geolocation</code> <span class='badge badge-offline'>OFFLINE-SAMPLE</span></span><span class='pill'><code>archive_org</code> <span class='badge badge-passive'>PASSIVE</span></span><span class='pill'><code>dork</code> <span class='badge badge-passive'>PASSIVE</span></span></div>
     </header>
 
     <section class="kpi-grid">
@@ -288,15 +288,15 @@ li {
         <div class="kpi-label">Hosts</div>
         <div class="kpi-value">3</div>
       </div>
-      <div class="kpi-card kpi-danger">
+      <div class="kpi-card kpi-ok">
         <div class="kpi-label">Step Errors</div>
-        <div class="kpi-value">3</div>
+        <div class="kpi-value">0</div>
       </div>
     </section>
 
     <section class="card">
       <h2>Tổng hợp</h2>
-      <table><tbody><tr><th>categories</th><td><code>{&quot;network&quot;: 7, &quot;organization&quot;: 4, &quot;system&quot;: 0}</code></td></tr><tr><th>emails_count</th><td><code>3</code></td></tr><tr><th>error_sources</th><td><code>[&quot;reverse_dns(192.0.2.10)&quot;, &quot;reverse_dns(2001:db8::10)&quot;, &quot;reverse_dns(198.51.100.25)&quot;]</code></td></tr><tr><th>findings_with_errors</th><td><code>3</code></td></tr><tr><th>hosts_count</th><td><code>3</code></td></tr><tr><th>ips_collected</th><td><code>[&quot;192.0.2.10&quot;, &quot;2001:db8::10&quot;, &quot;198.51.100.25&quot;]</code></td></tr><tr><th>ips_count</th><td><code>3</code></td></tr><tr><th>offline</th><td><code>True</code></td></tr><tr><th>total_findings</th><td><code>11</code></td></tr></tbody></table>
+      <table><tbody><tr><th>categories</th><td><code>{&quot;network&quot;: 7, &quot;organization&quot;: 4, &quot;system&quot;: 0}</code></td></tr><tr><th>emails_count</th><td><code>3</code></td></tr><tr><th>error_sources</th><td><code>[]</code></td></tr><tr><th>findings_with_errors</th><td><code>0</code></td></tr><tr><th>hosts_count</th><td><code>3</code></td></tr><tr><th>ips_collected</th><td><code>[&quot;192.0.2.10&quot;, &quot;2001:db8::10&quot;, &quot;198.51.100.25&quot;]</code></td></tr><tr><th>ips_count</th><td><code>3</code></td></tr><tr><th>offline</th><td><code>True</code></td></tr><tr><th>total_findings</th><td><code>11</code></td></tr></tbody></table>
     </section>
 
     <section class="card">
@@ -319,18 +319,22 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
 
     <section>
       <h2>Chi tiết phát hiện</h2>
-      <section class='card'><div class='finding-head'><h3>1. <code>dns_lookup</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:50+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\dns_lookup_example.com_20261223T025150Z.txt</code></div></div><table><thead><tr><th>Record</th><th>Values</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td><code>A</code></td><td>192.0.2.10</td><td>offline sample</td><td>OK</td></tr><tr><td><code>AAAA</code></td><td>2001:db8::10</td><td>offline sample</td><td>OK</td></tr><tr><td><code>CNAME</code></td><td>-</td><td>offline sample</td><td>OK</td></tr><tr><td><code>MX</code></td><td>10 mail.example.com.</td><td>offline sample</td><td>OK</td></tr><tr><td><code>NS</code></td><td>a.iana-servers.net.<br>b.iana-servers.net.</td><td>offline sample</td><td>OK</td></tr><tr><td><code>SOA</code></td><td>ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600</td><td>offline sample</td><td>OK</td></tr><tr><td><code>TXT</code></td><td>v=spf1 -all<br>google-site-verification=sample-demo-token-001</td><td>offline sample</td><td>OK</td></tr><tr><td><code>_dmarc.TXT</code></td><td>v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com</td><td>offline sample</td><td>OK</td></tr></tbody></table><div><strong>Observations:</strong><ul><li>Strict SPF policy detected (-all): v=spf1 -all</li><li>Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001</li><li>DMARC policy detected: v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com</li></ul></div><pre>{
+      <section class='card'><div class='finding-head'><h3>1. <code>dns_lookup</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\dns_lookup_example.com_20261229T052317Z.txt</code></div></div><table><thead><tr><th>Record</th><th>Values</th><th>Source</th><th>Status</th></tr></thead><tbody><tr><td><code>A</code></td><td>192.0.2.10</td><td>offline sample</td><td>OK</td></tr><tr><td><code>AAAA</code></td><td>2001:db8::10</td><td>offline sample</td><td>OK</td></tr><tr><td><code>CNAME</code></td><td>-</td><td>offline sample</td><td>OK</td></tr><tr><td><code>MX</code></td><td>10 mail.example.com.</td><td>offline sample</td><td>OK</td></tr><tr><td><code>NS</code></td><td>a.iana-servers.net.<br>b.iana-servers.net.</td><td>offline sample</td><td>OK</td></tr><tr><td><code>SOA</code></td><td>ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600</td><td>offline sample</td><td>OK</td></tr><tr><td><code>TXT</code></td><td>v=spf1 -all<br>google-site-verification=sample-demo-token-001</td><td>offline sample</td><td>OK</td></tr><tr><td><code>_dmarc.TXT</code></td><td>v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com</td><td>offline sample</td><td>OK</td></tr></tbody></table><div><strong>Observations:</strong><ul><li>Strict SPF policy detected (-all): v=spf1 -all</li><li>Domain verification token detected (Google Site Verification): google-site-verification=sample-demo-token-001</li><li>DMARC policy detected: v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com</li></ul></div><pre>{
   &quot;dmarc&quot;: {
     &quot;available&quot;: true,
+    &quot;command&quot;: &quot;offline sample&quot;,
     &quot;error&quot;: null,
     &quot;module&quot;: &quot;dns_lookup&quot;,
     &quot;passive&quot;: true,
+    &quot;raw&quot;: &quot;v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com&quot;,
     &quot;record_type&quot;: &quot;TXT&quot;,
     &quot;records&quot;: [
       &quot;v=DMARC1; p=reject; sp=reject; rua=mailto:dmarc@example.com&quot;
     ],
     &quot;source&quot;: &quot;offline sample&quot;,
-    &quot;target&quot;: &quot;_dmarc.example.com&quot;
+    &quot;status&quot;: &quot;NOERROR&quot;,
+    &quot;target&quot;: &quot;_dmarc.example.com&quot;,
+    &quot;ttl&quot;: null
   },
   &quot;errors&quot;: {},
   &quot;module&quot;: &quot;dns_lookup&quot;,
@@ -343,92 +347,120 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
   &quot;records&quot;: {
     &quot;A&quot;: {
       &quot;available&quot;: true,
+      &quot;command&quot;: &quot;offline sample&quot;,
       &quot;error&quot;: null,
       &quot;module&quot;: &quot;dns_lookup&quot;,
       &quot;passive&quot;: true,
+      &quot;raw&quot;: &quot;192.0.2.10&quot;,
       &quot;record_type&quot;: &quot;A&quot;,
       &quot;records&quot;: [
         &quot;192.0.2.10&quot;
       ],
       &quot;source&quot;: &quot;offline sample&quot;,
-      &quot;target&quot;: &quot;example.com&quot;
+      &quot;status&quot;: &quot;NOERROR&quot;,
+      &quot;target&quot;: &quot;example.com&quot;,
+      &quot;ttl&quot;: null
     },
     &quot;AAAA&quot;: {
       &quot;available&quot;: true,
+      &quot;command&quot;: &quot;offline sample&quot;,
       &quot;error&quot;: null,
       &quot;module&quot;: &quot;dns_lookup&quot;,
       &quot;passive&quot;: true,
+      &quot;raw&quot;: &quot;2001:db8::10&quot;,
       &quot;record_type&quot;: &quot;AAAA&quot;,
       &quot;records&quot;: [
         &quot;2001:db8::10&quot;
       ],
       &quot;source&quot;: &quot;offline sample&quot;,
-      &quot;target&quot;: &quot;example.com&quot;
+      &quot;status&quot;: &quot;NOERROR&quot;,
+      &quot;target&quot;: &quot;example.com&quot;,
+      &quot;ttl&quot;: null
     },
     &quot;CNAME&quot;: {
       &quot;available&quot;: true,
+      &quot;command&quot;: &quot;offline sample&quot;,
       &quot;error&quot;: null,
       &quot;module&quot;: &quot;dns_lookup&quot;,
       &quot;passive&quot;: true,
+      &quot;raw&quot;: &quot;&quot;,
       &quot;record_type&quot;: &quot;CNAME&quot;,
       &quot;records&quot;: [],
       &quot;source&quot;: &quot;offline sample&quot;,
-      &quot;target&quot;: &quot;example.com&quot;
+      &quot;status&quot;: &quot;NOERROR&quot;,
+      &quot;target&quot;: &quot;example.com&quot;,
+      &quot;ttl&quot;: null
     },
     &quot;MX&quot;: {
       &quot;available&quot;: true,
+      &quot;command&quot;: &quot;offline sample&quot;,
       &quot;error&quot;: null,
       &quot;module&quot;: &quot;dns_lookup&quot;,
       &quot;passive&quot;: true,
+      &quot;raw&quot;: &quot;10 mail.example.com.&quot;,
       &quot;record_type&quot;: &quot;MX&quot;,
       &quot;records&quot;: [
         &quot;10 mail.example.com.&quot;
       ],
       &quot;source&quot;: &quot;offline sample&quot;,
-      &quot;target&quot;: &quot;example.com&quot;
+      &quot;status&quot;: &quot;NOERROR&quot;,
+      &quot;target&quot;: &quot;example.com&quot;,
+      &quot;ttl&quot;: null
     },
     &quot;NS&quot;: {
       &quot;available&quot;: true,
+      &quot;command&quot;: &quot;offline sample&quot;,
       &quot;error&quot;: null,
       &quot;module&quot;: &quot;dns_lookup&quot;,
       &quot;passive&quot;: true,
+      &quot;raw&quot;: &quot;a.iana-servers.net.\nb.iana-servers.net.&quot;,
       &quot;record_type&quot;: &quot;NS&quot;,
       &quot;records&quot;: [
         &quot;a.iana-servers.net.&quot;,
         &quot;b.iana-servers.net.&quot;
       ],
       &quot;source&quot;: &quot;offline sample&quot;,
-      &quot;target&quot;: &quot;example.com&quot;
+      &quot;status&quot;: &quot;NOERROR&quot;,
+      &quot;target&quot;: &quot;example.com&quot;,
+      &quot;ttl&quot;: null
     },
     &quot;SOA&quot;: {
       &quot;available&quot;: true,
+      &quot;command&quot;: &quot;offline sample&quot;,
       &quot;error&quot;: null,
       &quot;module&quot;: &quot;dns_lookup&quot;,
       &quot;passive&quot;: true,
+      &quot;raw&quot;: &quot;ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600&quot;,
       &quot;record_type&quot;: &quot;SOA&quot;,
       &quot;records&quot;: [
         &quot;ns.icann.org. noc.dns.icann.org. 2024081401 7200 3600 1209600 3600&quot;
       ],
       &quot;source&quot;: &quot;offline sample&quot;,
-      &quot;target&quot;: &quot;example.com&quot;
+      &quot;status&quot;: &quot;NOERROR&quot;,
+      &quot;target&quot;: &quot;example.com&quot;,
+      &quot;ttl&quot;: null
     },
     &quot;TXT&quot;: {
       &quot;available&quot;: true,
+      &quot;command&quot;: &quot;offline sample&quot;,
       &quot;error&quot;: null,
       &quot;module&quot;: &quot;dns_lookup&quot;,
       &quot;passive&quot;: true,
+      &quot;raw&quot;: &quot;v=spf1 -all\ngoogle-site-verification=sample-demo-token-001&quot;,
       &quot;record_type&quot;: &quot;TXT&quot;,
       &quot;records&quot;: [
         &quot;v=spf1 -all&quot;,
         &quot;google-site-verification=sample-demo-token-001&quot;
       ],
       &quot;source&quot;: &quot;offline sample&quot;,
-      &quot;target&quot;: &quot;example.com&quot;
+      &quot;status&quot;: &quot;NOERROR&quot;,
+      &quot;target&quot;: &quot;example.com&quot;,
+      &quot;ttl&quot;: null
     }
   },
   &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;example.com&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>2. <code>whois_lookup</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch07-WHOIS</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:50+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\whois_lookup_example.com_20261223T025150Z.txt</code></div></div><table><tbody><tr><th>Domain Name</th><td>example.com</td></tr><tr><th>Registrar</th><td>Reserved-Internet Assigned Numbers Authority</td></tr><tr><th>Creation Date</th><td>1995-08-14T04:00:00Z</td></tr><tr><th>Updated Date</th><td>2024-08-14T07:01:44Z</td></tr><tr><th>Expiry Date</th><td>2025-08-13T04:00:00Z</td></tr><tr><th>Registrant Org</th><td>Internet Assigned Numbers Authority</td></tr><tr><th>Registrant Country</th><td>US</td></tr><tr><th>DNSSEC</th><td>signedDelegation</td></tr><tr><th>Name Servers</th><td>a.iana-servers.net, b.iana-servers.net</td></tr><tr><th>Status</th><td>clientDeleteProhibited, clientTransferProhibited, clientUpdateProhibited</td></tr><tr><th>Emails</th><td>abuse@iana.org, hostmaster@example.com</td></tr></tbody></table><pre>{
+}</pre></section><section class='card'><div class='finding-head'><h3>2. <code>whois_lookup</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch07-WHOIS</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\whois_lookup_example.com_20261229T052317Z.txt</code></div></div><table><tbody><tr><th>Domain Name</th><td>example.com</td></tr><tr><th>Registrar</th><td>Reserved-Internet Assigned Numbers Authority</td></tr><tr><th>Creation Date</th><td>1995-08-14T04:00:00Z</td></tr><tr><th>Updated Date</th><td>2024-08-14T07:01:44Z</td></tr><tr><th>Expiry Date</th><td>2025-08-13T04:00:00Z</td></tr><tr><th>Registrant Org</th><td>Internet Assigned Numbers Authority</td></tr><tr><th>Registrant Country</th><td>US</td></tr><tr><th>DNSSEC</th><td>signedDelegation</td></tr><tr><th>Name Servers</th><td>a.iana-servers.net, b.iana-servers.net</td></tr><tr><th>Status</th><td>clientDeleteProhibited, clientTransferProhibited, clientUpdateProhibited</td></tr><tr><th>Emails</th><td>abuse@iana.org, hostmaster@example.com</td></tr></tbody></table><pre>{
   &quot;available&quot;: true,
   &quot;data&quot;: {
     &quot;creation_date&quot;: &quot;1995-08-14T04:00:00Z&quot;,
@@ -444,9 +476,14 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
       &quot;b.iana-servers.net&quot;
     ],
     &quot;raw&quot;: &quot;   Domain Name: EXAMPLE.COM\n   Registry Domain ID: 2336799_DOMAIN_COM-VRSN\n   Registrar WHOIS Server: whois.iana.org\n   Registrar URL: http://www.iana.org\n   Updated Date: 2024-08-14T07:01:44Z\n   Creation Date: 1995-08-14T04:00:00Z\n   Registry Expiry Date: 2025-08-13T04:00:00Z\n   Registrar: Reserved-Internet Assigned Numbers Authority\n   Registrar IANA ID: 376\n   Registrar Abuse Contact Email: abuse@iana.org\n   Registrar Abuse Contact Phone: +1.3108239358\n   Domain Status: clientDeleteProhibited https://icann.org/epp#clientDeleteProhibited\n   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited\n   Domain Status: clientUpdateProhibited https://icann.org/epp#clientUpdateProhibited\n   Registrant Organization: Internet Assigned Numbers Authority\n   Registrant Country: US\n   Registrant Email: hostmaster@example.com\n   Name Server: A.IANA-SERVERS.NET\n   Name Server: B.IANA-SERVERS.NET\n   DNSSEC: signedDelegation\n   URL of the ICANN Whois Inaccuracy Complaint Form: https://www.icann.org/wicf/\n&gt;&gt;&gt; Last update of whois database: 2026-12-15T00:00:00Z &lt;&lt;&lt;\n&quot;,
+    &quot;redacted_fields&quot;: [],
     &quot;registrant_country&quot;: &quot;US&quot;,
+    &quot;registrant_email&quot;: &quot;hostmaster@example.com&quot;,
+    &quot;registrant_name&quot;: null,
     &quot;registrant_org&quot;: &quot;Internet Assigned Numbers Authority&quot;,
+    &quot;registrant_phone&quot;: null,
     &quot;registrar&quot;: &quot;Reserved-Internet Assigned Numbers Authority&quot;,
+    &quot;registry_domain_id&quot;: &quot;2336799_DOMAIN_COM-VRSN&quot;,
     &quot;status&quot;: [
       &quot;clientDeleteProhibited&quot;,
       &quot;clientTransferProhibited&quot;,
@@ -459,7 +496,7 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
   &quot;passive&quot;: true,
   &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;example.com&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>3. <code>harvester</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch11-Automation</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:50+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\harvester_example.com_20261223T025150Z.txt</code></div></div><table><thead><tr><th>Loại</th><th>Số lượng</th><th>Giá trị</th></tr></thead><tbody><tr><th>emails</th><td>3</td><td>admin@example.com<br>hostmaster@example.com<br>security@example.com</td></tr><tr><th>hosts</th><td>3</td><td>www.example.com<br>mail.example.com<br>portal.example.com</td></tr><tr><th>ips</th><td>2</td><td>192.0.2.10<br>198.51.100.25</td></tr><tr><th>urls</th><td>2</td><td>https://www.example.com/<br>https://portal.example.com/login</td></tr></tbody></table><pre>{
+}</pre></section><section class='card'><div class='finding-head'><h3>3. <code>harvester</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch11-Automation</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\harvester_example.com_20261229T052317Z.txt</code></div></div><table><thead><tr><th>Loại</th><th>Số lượng</th><th>Giá trị</th></tr></thead><tbody><tr><th>emails</th><td>3</td><td>admin@example.com<br>hostmaster@example.com<br>security@example.com</td></tr><tr><th>hosts</th><td>3</td><td>www.example.com<br>mail.example.com<br>portal.example.com</td></tr><tr><th>ips</th><td>2</td><td>192.0.2.10<br>198.51.100.25</td></tr><tr><th>urls</th><td>2</td><td>https://www.example.com/<br>https://portal.example.com/login</td></tr></tbody></table><pre>{
   &quot;available&quot;: true,
   &quot;data&quot;: {
     &quot;emails&quot;: [
@@ -487,37 +524,48 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
   &quot;source&quot;: &quot;offline sample&quot;,
   &quot;source_engine&quot;: &quot;crtsh&quot;,
   &quot;target&quot;: &quot;example.com&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>4. <code>reverse_dns</code> &mdash; 192.0.2.10</h3><div class='finding-badges'><span class='badge badge-passive'>PASSIVE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span> <span class='badge badge-error'>ERROR</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>socket.gethostbyaddr</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:55+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\reverse_dns_192.0.2.10_20261223T025155Z.txt</code></div></div><div class='alert-error'>ERROR: [Errno 11004] host not found</div><pre>{
-  &quot;addresses&quot;: [],
-  &quot;aliases&quot;: [],
+}</pre></section><section class='card'><div class='finding-head'><h3>4. <code>reverse_dns</code> &mdash; 192.0.2.10</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\reverse_dns_192.0.2.10_20261229T052317Z.txt</code></div></div><pre>{
+  &quot;addresses&quot;: [
+    &quot;192.0.2.10&quot;
+  ],
+  &quot;aliases&quot;: [
+    &quot;example.com&quot;
+  ],
   &quot;available&quot;: true,
-  &quot;error&quot;: &quot;[Errno 11004] host not found&quot;,
-  &quot;hostname&quot;: null,
+  &quot;error&quot;: null,
+  &quot;hostname&quot;: &quot;web.example.com&quot;,
   &quot;module&quot;: &quot;reverse_dns&quot;,
   &quot;passive&quot;: true,
-  &quot;source&quot;: &quot;socket.gethostbyaddr&quot;,
+  &quot;ptr_found&quot;: true,
+  &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;192.0.2.10&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>5. <code>reverse_dns</code> &mdash; 2001:db8::10</h3><div class='finding-badges'><span class='badge badge-passive'>PASSIVE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span> <span class='badge badge-error'>ERROR</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>socket.gethostbyaddr</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:55+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\reverse_dns_2001_db8_10_20261223T025155Z.txt</code></div></div><div class='alert-error'>ERROR: [Errno 11004] host not found</div><pre>{
-  &quot;addresses&quot;: [],
+}</pre></section><section class='card'><div class='finding-head'><h3>5. <code>reverse_dns</code> &mdash; 2001:db8::10</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\reverse_dns_2001_db8_10_20261229T052317Z.txt</code></div></div><pre>{
+  &quot;addresses&quot;: [
+    &quot;2001:db8::10&quot;
+  ],
   &quot;aliases&quot;: [],
   &quot;available&quot;: true,
-  &quot;error&quot;: &quot;[Errno 11004] host not found&quot;,
-  &quot;hostname&quot;: null,
+  &quot;error&quot;: null,
+  &quot;hostname&quot;: &quot;web6.example.com&quot;,
   &quot;module&quot;: &quot;reverse_dns&quot;,
   &quot;passive&quot;: true,
-  &quot;source&quot;: &quot;socket.gethostbyaddr&quot;,
+  &quot;ptr_found&quot;: true,
+  &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;2001:db8::10&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>6. <code>reverse_dns</code> &mdash; 198.51.100.25</h3><div class='finding-badges'><span class='badge badge-passive'>PASSIVE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span> <span class='badge badge-error'>ERROR</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>socket.gethostbyaddr</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:59+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\reverse_dns_198.51.100.25_20261223T025159Z.txt</code></div></div><div class='alert-error'>ERROR: [Errno 11004] host not found</div><pre>{
-  &quot;addresses&quot;: [],
+}</pre></section><section class='card'><div class='finding-head'><h3>6. <code>reverse_dns</code> &mdash; 198.51.100.25</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-DNS</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\reverse_dns_198.51.100.25_20261229T052317Z.txt</code></div></div><pre>{
+  &quot;addresses&quot;: [
+    &quot;198.51.100.25&quot;
+  ],
   &quot;aliases&quot;: [],
   &quot;available&quot;: true,
-  &quot;error&quot;: &quot;[Errno 11004] host not found&quot;,
-  &quot;hostname&quot;: null,
+  &quot;error&quot;: null,
+  &quot;hostname&quot;: &quot;portal.example.com&quot;,
   &quot;module&quot;: &quot;reverse_dns&quot;,
   &quot;passive&quot;: true,
-  &quot;source&quot;: &quot;socket.gethostbyaddr&quot;,
+  &quot;ptr_found&quot;: true,
+  &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;198.51.100.25&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>7. <code>ip_geolocation</code> &mdash; 192.0.2.10</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-GeoIP</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:59+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\ip_geolocation_192.0.2.10_20261223T025159Z.txt</code></div></div><pre>{
+}</pre></section><section class='card'><div class='finding-head'><h3>7. <code>ip_geolocation</code> &mdash; 192.0.2.10</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-GeoIP</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\ip_geolocation_192.0.2.10_20261229T052317Z.txt</code></div></div><pre>{
   &quot;available&quot;: true,
   &quot;data&quot;: {
     &quot;asn&quot;: &quot;AS64496&quot;,
@@ -537,7 +585,7 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
   &quot;passive&quot;: true,
   &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;192.0.2.10&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>8. <code>ip_geolocation</code> &mdash; 2001:db8::10</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-GeoIP</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:51:59+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\ip_geolocation_2001_db8_10_20261223T025159Z.txt</code></div></div><pre>{
+}</pre></section><section class='card'><div class='finding-head'><h3>8. <code>ip_geolocation</code> &mdash; 2001:db8::10</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-GeoIP</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\ip_geolocation_2001_db8_10_20261229T052317Z.txt</code></div></div><pre>{
   &quot;available&quot;: true,
   &quot;data&quot;: {
     &quot;asn&quot;: &quot;AS64496&quot;,
@@ -557,7 +605,7 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
   &quot;passive&quot;: true,
   &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;2001:db8::10&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>9. <code>ip_geolocation</code> &mdash; 198.51.100.25</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-GeoIP</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:52:00+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\ip_geolocation_198.51.100.25_20261223T025159Z.txt</code></div></div><pre>{
+}</pre></section><section class='card'><div class='finding-head'><h3>9. <code>ip_geolocation</code> &mdash; 198.51.100.25</h3><div class='finding-badges'><span class='badge badge-offline'>OFFLINE-SAMPLE</span><span class='badge badge-info'>network</span><span class='badge badge-info'>M02-Ch07-GeoIP</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>offline sample</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\ip_geolocation_198.51.100.25_20261229T052317Z.txt</code></div></div><pre>{
   &quot;available&quot;: true,
   &quot;data&quot;: {
     &quot;asn&quot;: &quot;AS64497&quot;,
@@ -577,7 +625,7 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
   &quot;passive&quot;: true,
   &quot;source&quot;: &quot;offline sample&quot;,
   &quot;target&quot;: &quot;198.51.100.25&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>10. <code>archive_org</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-passive'>PASSIVE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch04-Archive</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>url_builder</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:52:00+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\archive_org_example.com_20261223T025200Z.txt</code></div></div><pre>{
+}</pre></section><section class='card'><div class='finding-head'><h3>10. <code>archive_org</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-passive'>PASSIVE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch04-Archive</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>url_builder</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\archive_org_example.com_20261229T052317Z.txt</code></div></div><pre>{
   &quot;available&quot;: true,
   &quot;cdx_api_url&quot;: &quot;https://web.archive.org/cdx/search/cdx?url=example.com/*&amp;output=json&amp;collapse=urlkey&amp;limit=50&quot;,
   &quot;error&quot;: null,
@@ -590,7 +638,7 @@ Task: Summarize exposure priorities and recommend defensive hardening controls.<
     &quot;https://web.archive.org/cdx/search/cdx?url=example.com/*&amp;output=json&amp;collapse=urlkey&amp;limit=50&quot;
   ],
   &quot;wayback_url&quot;: &quot;https://web.archive.org/web/*/example.com&quot;
-}</pre></section><section class='card'><div class='finding-head'><h3>11. <code>dork</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-passive'>PASSIVE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch03-GoogleHacking</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>dork_builder</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-23T02:52:00+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\dork_example.com_20261223T025200Z.txt</code></div></div><pre>{
+}</pre></section><section class='card'><div class='finding-head'><h3>11. <code>dork</code> &mdash; example.com</h3><div class='finding-badges'><span class='badge badge-passive'>PASSIVE</span><span class='badge badge-info'>organization</span><span class='badge badge-info'>M02-Ch03-GoogleHacking</span></div></div><div class='meta-grid'><div class='meta-item'><strong>Source</strong><code>dork_builder</code></div><div class='meta-item'><strong>Timestamp</strong><code>2026-12-29T05:23:17+00:00</code></div><div class='meta-item'><strong>Evidence Path</strong><code>reports\evidence\dork_example.com_20261229T052317Z.txt</code></div></div><pre>{
   &quot;available&quot;: true,
   &quot;module&quot;: &quot;dork&quot;,
   &quot;passive&quot;: true,

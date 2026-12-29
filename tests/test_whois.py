@@ -55,3 +55,42 @@ def test_whois_lookup_fallback_when_binary_missing(monkeypatch: pytest.MonkeyPat
     assert res["available"] is True
     assert res["source"] == "tcp43:whois.mock"
     assert res["data"]["registrar"] == "MockReg"
+
+
+def test_whois_offline_rejects_mismatched_domain() -> None:
+    res = whois_lookup.lookup("lab.local", offline=True)
+    assert res["available"] is False
+    assert res["source"] == "offline sample"
+    assert res["data"] is None
+    assert "lab.local" in (res["error"] or "")
+
+
+def test_whois_parse_redacted_and_not_found(monkeypatch: pytest.MonkeyPatch) -> None:
+    redacted_text = (
+        "Domain Name: EXAMPLE.COM\n"
+        "Registrant Organization: REDACTED FOR PRIVACY\n"
+        "Registrant Email: Privacy Protected\n"
+        "Registrant Country: US\n"
+    )
+    parsed = whois_lookup.parse_whois_text(redacted_text)
+    assert parsed["registrant_org"] is None
+    assert parsed["registrant_email"] is None
+    assert "registrant_org" in parsed["redacted_fields"]
+    assert "registrant_email" in parsed["redacted_fields"]
+    assert parsed["registrant_country"] == "US"
+
+    monkeypatch.setattr(
+        "recon_demo.passive.whois_lookup.run_tool",
+        lambda *_args, **_kwargs: {
+            "available": True,
+            "tool": "whois",
+            "returncode": 0,
+            "stdout": "No match for domain \"EXAMPLE.COM\".\n",
+            "stderr": "",
+            "error": None,
+        },
+    )
+    res = whois_lookup.lookup("example.com", offline=False)
+    assert res["available"] is False
+    assert res["data"] is None
+    assert res["error"] == "domain not found"

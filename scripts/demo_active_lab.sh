@@ -46,6 +46,10 @@ SERVER_PID="$!"
 "$PY" scripts/lab_dns_server.py >/dev/null 2>&1 &
 DNS_PID="$!"
 sleep 1
+if ! kill -0 "$DNS_PID" >/dev/null 2>&1; then
+  echo "lab_dns_server.py exited early (UDP port 127.0.0.1:53 may be in use or require elevated privileges)." >&2
+  exit 1
+fi
 
 "$PY" -m recon_demo active portscan --target 127.0.0.1 --ports 22,80,443,8080 --authorized --format html --out reports/demo_active_portscan.html
 "$PY" -m recon_demo active traceroute --target 127.0.0.1 --authorized --format html --out reports/demo_active_traceroute.html

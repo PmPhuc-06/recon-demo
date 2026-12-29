@@ -281,7 +281,12 @@ def _coerce_report(data: ReconReport | dict[str, Any]) -> ReconReport:
     passive = bool(data.get("passive", True))
     finding = Finding(
         module=mod,
-        category=data.get("category", "network" if mod in ("port_scan", "traceroute", "dns_lookup") else "organization"),
+        category=data.get(
+            "category",
+            "network"
+            if mod in ("port_scan", "traceroute", "dns_lookup", "dns_active", "reverse_dns", "ip_geolocation")
+            else "organization",
+        ),
         target=target,
         source=str(data.get("source", mod)),
         passive=passive,

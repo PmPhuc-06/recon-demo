@@ -70,3 +70,57 @@ def test_ai_analyzer_online_fallback_when_env_missing(monkeypatch: pytest.Monkey
     res = ai_analyzer.analyze_findings([], "example.com", online=True)
     assert res["mode"].startswith("rule-based (fallback:")
     assert "note" in res
+
+
+def test_ai_analyzer_skips_spf_dmarc_when_lookups_unavailable() -> None:
+    findings = [
+        Finding(
+            module="dns_lookup",
+            category="network",
+            target="example.com",
+            source="nslookup",
+            passive=True,
+            data={
+                "records": {
+                    "MX": {"available": True, "records": ["10 mail.example.com."]},
+                    "NS": {"available": True, "records": ["a.ns.test.", "b.ns.test."]},
+                    "TXT": {"available": False, "status": "SERVFAIL", "records": []},
+                },
+                "dmarc": {"available": False, "status": "SERVFAIL", "records": []},
+                "observations": [],
+            },
+            timestamp="2026-12-15T00:00:00+00:00",
+            ceh_ref="M02-Ch07-DNS",
+        )
+    ]
+    res = ai_analyzer.analyze_findings(findings, "example.com", online=False)
+    titles = [item["title"] for item in res["risk_items"]]
+    assert "MX records present without SPF policy" not in titles
+    assert "DMARC enforcement missing or set to monitor-only" not in titles
+
+
+def test_ai_analyzer_flags_dmarc_missing_on_nxdomain() -> None:
+    findings = [
+        Finding(
+            module="dns_lookup",
+            category="network",
+            target="example.com",
+            source="nslookup",
+            passive=True,
+            data={
+                "records": {
+                    "MX": {"available": True, "records": ["10 mail.example.com."]},
+                    "NS": {"available": True, "records": ["a.ns.test.", "b.ns.test."]},
+                    "TXT": {"available": True, "status": "NOERROR", "records": ["v=spf1 -all"]},
+                },
+                "dmarc": {"available": True, "status": "NXDOMAIN", "records": []},
+                "observations": [],
+            },
+            timestamp="2026-12-15T00:00:00+00:00",
+            ceh_ref="M02-Ch07-DNS",
+        )
+    ]
+    res = ai_analyzer.analyze_findings(findings, "example.com", online=False)
+    titles = [item["title"] for item in res["risk_items"]]
+    assert "DMARC enforcement missing or set to monitor-only" in titles
+    assert "MX records present without SPF policy" not in titles

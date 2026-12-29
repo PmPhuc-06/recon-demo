@@ -36,6 +36,7 @@ class ScopeConfig:
     requests_per_minute: int
     report_default_format: str
     report_output_dir: str
+    passive_cidrs: tuple[IPNetwork, ...] = ()
 
     @classmethod
     def from_file(cls, path: str | Path | None = None) -> ScopeConfig:
@@ -56,6 +57,10 @@ class ScopeConfig:
         passive_domains = tuple(
             str(d).strip().lower() for d in (passive_cfg.get("allowed_domains") or [])
         )
+        passive_cidrs = tuple(
+            ipaddress.ip_network(str(cidr).strip(), strict=False)
+            for cidr in (passive_cfg.get("allowed_cidrs") or [])
+        )
         active_domains = tuple(
             str(d).strip().lower() for d in (active_cfg.get("allowed_domains") or [])
         )
@@ -72,6 +77,7 @@ class ScopeConfig:
             requests_per_minute=int(rate_cfg.get("requests_per_minute", 10)),
             report_default_format=str(report_cfg.get("default_format", "md")),
             report_output_dir=str(report_cfg.get("output_dir", "reports/")),
+            passive_cidrs=passive_cidrs,
         )
 
 
@@ -130,6 +136,17 @@ class ScopeGuard:
             )
         return cleaned
 
+    def require_passive_ip(self, ip: str) -> str:
+        """Verify ip is a valid IPv4/IPv6 address within passive.allowed_cidrs."""
+        if not isinstance(ip, str) or not ip.strip():
+            raise ValueError("IP address must be a non-empty string.")
+        ip_obj = ipaddress.ip_address(ip.strip())
+        if not _ip_in_cidrs(ip_obj, self.config.passive_cidrs):
+            raise PermissionError(
+                f"Target IP {ip_obj} is outside passive allowed_cidrs."
+            )
+        return str(ip_obj)
+
     def require_active(
         self,
         target: str,
@@ -187,6 +204,11 @@ class ScopeGuard:
 def require_passive(target: str, config_path: str | Path | None = None) -> str:
     """Validate passive target against configured scope."""
     return ScopeGuard(config_path).require_passive(target)
+
+
+def require_passive_ip(ip: str, config_path: str | Path | None = None) -> str:
+    """Validate passive IP target against configured passive.allowed_cidrs."""
+    return ScopeGuard(config_path).require_passive_ip(ip)
 
 
 def require_active(

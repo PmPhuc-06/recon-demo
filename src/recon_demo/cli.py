@@ -96,7 +96,13 @@ def _check_doctor_items() -> tuple[list[tuple[str, str, str]], bool]:
         samples_dir = Path.cwd() / "samples"
     samples_ok = all(
         (samples_dir / name).is_file()
-        for name in ("sample_whois.txt", "sample_dns.json", "sample_geoip.json", "sample_harvester.json")
+        for name in (
+            "sample_whois.txt",
+            "sample_dns.json",
+            "sample_geoip.json",
+            "sample_harvester.json",
+            "sample_rdns.json",
+        )
     )
     rows.append(
         (
@@ -161,10 +167,12 @@ def _handle_passive(args: argparse.Namespace) -> dict[str, Any]:
         return dns_lookup.lookup(domain, record=args.record, offline=args.offline)
     if tool == "rdns":
         ip_addr = _resolve_target(args, "ip")
-        return reverse_dns.reverse(ip_addr)
+        checked_ip = ScopeGuard().require_passive_ip(ip_addr)
+        return reverse_dns.reverse(checked_ip, offline=args.offline)
     if tool == "geoip":
         ip_addr = _resolve_target(args, "ip")
-        return ip_geolocation.lookup(ip_addr, online=args.online)
+        checked_ip = ScopeGuard().require_passive_ip(ip_addr)
+        return ip_geolocation.lookup(checked_ip, online=args.online)
     if tool == "archive":
         domain = _resolve_target(args, "domain")
         return archive_org.build_urls(domain)
@@ -282,6 +290,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_rdns = passive_sub.add_parser("rdns", help="Run reverse DNS PTR lookup.", parents=[shared])
     p_rdns.add_argument("--ip", help="IPv4/IPv6 address.")
     p_rdns.add_argument("--target", help="Target IP address.")
+    p_rdns.add_argument("--offline", action="store_true", help="Use offline sample data.")
 
     p_geoip = passive_sub.add_parser("geoip", help="Run IP geolocation lookup.", parents=[shared])
     p_geoip.add_argument("--ip", help="IPv4/IPv6 address.")

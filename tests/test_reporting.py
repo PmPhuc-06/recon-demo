@@ -99,6 +99,22 @@ def test_json_single_module_active_sets_authorization_banner() -> None:
     assert "AUTHORIZED LAB ONLY" in html_report.render(active_module)
 
 
+def test_single_module_dns_active_uses_network_category() -> None:
+    active_dns = {
+        "module": "dns_active",
+        "target": "localhost",
+        "passive": False,
+        "source": "nslookup",
+        "records": ["Address: 127.0.0.1"],
+        "error": None,
+    }
+    html = html_report.render(active_dns)
+    md = markdown_report.render(active_dns)
+    assert "AUTHORIZED LAB ONLY" in html
+    assert "<span class='badge badge-info'>network</span>" in html
+    assert "**Category:** `network`" in md
+
+
 def test_load_report_rejects_invalid_json_and_schema(tmp_path: Path) -> None:
     invalid_json = tmp_path / "invalid.json"
     invalid_json.write_text("{not-json", encoding="utf-8")

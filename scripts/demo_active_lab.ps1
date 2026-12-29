@@ -21,6 +21,10 @@ try {
     $ServerProc = Start-Process -FilePath $Py -ArgumentList @("-m", "http.server", "8080", "--bind", "127.0.0.1") -PassThru -WindowStyle Hidden
     $DnsProc = Start-Process -FilePath $Py -ArgumentList @("scripts/lab_dns_server.py") -PassThru -WindowStyle Hidden
     Start-Sleep -Seconds 1
+    if ($DnsProc.HasExited) {
+        [Console]::Error.WriteLine("lab_dns_server.py exited early (UDP port 127.0.0.1:53 may be in use or require elevated privileges).")
+        exit 1
+    }
 
     & $Py -m recon_demo active portscan --target 127.0.0.1 --ports 22,80,443,8080 --authorized --format html --out reports/demo_active_portscan.html
     if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
